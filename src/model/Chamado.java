@@ -7,19 +7,16 @@ public class Chamado {
     private String descricao;
     private String solicitante;
     private String prioridade;
-    private String status = "ENCERRADO";
+    private String status = "ABERTO";
 
     // Construtor
     public Chamado(int id, String titulo, String solicitante, String prioridade, String descricao) {
         validarId(id);
         this.id = id;
-
         validarTitulo(titulo);
         this.titulo = titulo;
-
         validarSolicitante(solicitante);
         this.solicitante = solicitante;
-        
         setPrioridade(prioridade);
         setDescricao(descricao);
     }
@@ -54,9 +51,7 @@ public class Chamado {
         if (descricao == null || descricao.isBlank()) {
             throw new IllegalArgumentException("É necessário adicionar uma descrição!");
         }
-
         this.descricao = descricao;
-
     }
 
     // Tratando o tipo de PRIORIDADE: Não é permitido inserir outro tipo que seja
@@ -72,56 +67,41 @@ public class Chamado {
     // Metodo para alterar status do chamado. Exemplo ABERTO direto para RESOLVIDO,
     // não é permitido.
     // Antes precisa passar pelos outros status
-
     public void alterarStatus(String novoStatus) {
-
         if ("ABERTO".equals(this.status) && "EM ANDAMENTO".equals(novoStatus)) {
-
             // Atualizar status
             this.status = novoStatus;
-
         } else if ("EM ANDAMENTO".equals(this.status) && "RESOLVIDO".equals(novoStatus)) {
-
             // Atualizar status
             this.status = novoStatus;
-
         } else if ("RESOLVIDO".equals(this.status) && "ENCERRADO".equals(novoStatus)) {
-
             // Atualizar status
             this.status = novoStatus;
-
         } else {
-
             // Lançar exceção
             throw new IllegalArgumentException("Transição de status inválida!");
-
         }
-
     }
 
     public void encerrarChamado() {
-
-    this.alterarStatus("ENCERRADO");
-
+        this.alterarStatus("ENCERRADO");
     }
 
     private void validarId(int id) {
-    if (id <= 0) {
-        throw new IllegalArgumentException("ID inválido!");
-    }}
+        if (id <= 0) {
+            throw new IllegalArgumentException("ID inválido!");
+        }
+    }
 
     private void validarTitulo(String titulo) {
-
-        if (titulo == null || titulo.isBlank()){
-        throw new IllegalArgumentException("Não é permitido Título em Branco!");
+        if (titulo == null || titulo.isBlank()) {
+            throw new IllegalArgumentException("Não é permitido Título em Branco!");
         }
-
     }
 
     private void validarSolicitante(String solicitante) {
-
-    if (solicitante == null || titulo.isBlank()){
-        throw new IllegalArgumentException("Não é permitido o nome do solicitante em branco!");
+        if (solicitante == null || solicitante.isBlank()) {
+            throw new IllegalArgumentException("Não é permitido o nome do solicitante em branco!");
         }
     }
 }
