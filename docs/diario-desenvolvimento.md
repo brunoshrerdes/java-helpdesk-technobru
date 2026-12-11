@@ -88,3 +88,53 @@ A classe Chamado será responsável pelo armazenamento dos dados e pela validaç
 ### Próxima etapa
 
 Implementar a classe GerenciadorChamados, utilizando coleções para armazenar e gerenciar múltiplos chamados em memória.
+
+--
+
+## 11/12/2026 — Implementação da classe GerenciadorChamados
+
+### Atividades desenvolvidas
+
+- Implementação da classe GerenciadorChamados.
+- Armazenamento de múltiplos chamados em memória utilizando ArrayList.
+- Implementação da geração automática e sequencial de IDs.
+- Implementação do cadastro de chamados.
+- Implementação da listagem de chamados.
+- Implementação da busca de chamados por ID.
+- Implementação da alteração de status e encerramento pelo gerenciador.
+- Refatoração da listagem para separar a apresentação dos dados das regras de negócio.
+- Implementação da cópia superficial da coleção para proteger sua estrutura original.
+- Realização de testes de integração entre as classes.
+- Validação da preservação da sequência de IDs após tentativas de cadastro inválidas.
+
+### Conceitos aplicados
+
+- Coleções em Java.
+- ArrayList e Generics.
+- Laço de repetição for-each.
+- Referências de objetos.
+- Retorno de objetos e coleções.
+- Cópia superficial (Shallow Copy).
+- Encapsulamento de coleções.
+- Comunicação entre classes.
+- Reutilização de métodos.
+- Refatoração de código.
+- Separação de responsabilidades.
+- Propagação e tratamento de exceções.
+- Testes de integração.
+
+### Decisões técnicas
+
+A classe GerenciadorChamados será responsável pelo armazenamento, cadastro, busca e gerenciamento dos chamados.
+
+A classe Chamado continuará responsável pela validação de seus atributos e pelo controle de suas regras de negócio.
+
+A classe Main será responsável pela interação com o usuário, exibição das informações e tratamento das exceções.
+
+O armazenamento continuará sendo realizado em memória durante a primeira versão do sistema.
+
+### Próxima etapa
+
+Desenvolver um menu interativo no terminal utilizando Scanner, estruturas de repetição e estruturas condicionais, permitindo que o usuário opere o sistema sem modificar o código-fonte.
+
+---
