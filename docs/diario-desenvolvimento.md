@@ -53,3 +53,38 @@ Em versões futuras, pretende-se implementar persistência de dados com MySQL, A
 Desenvolver a classe Chamado, implementando seus atributos, construtor, getters, setters, validações e regras de negócio relacionadas ao ciclo de vida dos chamados.
 
 ---
+
+## 10/12/2026 — Implementação da classe Chamado
+
+### Atividades desenvolvidas
+
+- Implementação dos atributos e do construtor da classe Chamado.
+- Aplicação do encapsulamento utilizando atributos privados.
+- Implementação de getters e setters.
+- Validação dos atributos obrigatórios.
+- Validação das prioridades permitidas.
+- Implementação do ciclo de vida dos chamados.
+- Implementação do método de encerramento de chamados.
+- Lançamento e tratamento de exceções.
+- Realização de testes de funcionamento.
+
+### Conceitos aplicados
+
+- Programação orientada a objetos (POO).
+- Encapsulamento.
+- Construtores, atributos e métodos.
+- Argumentos e parâmetros.
+- Modificadores de acesso public e private.
+- Operadores lógicos e avaliação de curto-circuito.
+- Tratamento de exceções com try, catch e throw.
+- Princípio DRY (Don't Repeat Yourself).
+- Guard Clause (cláusula de guarda).
+- Separação de responsabilidades.
+
+### Decisões técnicas
+
+A classe Chamado será responsável pelo armazenamento dos dados e pela validação de suas próprias regras de negócio. A interação com o usuário e a exibição das informações permanecerão na classe Main.
+
+### Próxima etapa
+
+Implementar a classe GerenciadorChamados, utilizando coleções para armazenar e gerenciar múltiplos chamados em memória.
