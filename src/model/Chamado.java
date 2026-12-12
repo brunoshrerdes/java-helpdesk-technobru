@@ -49,7 +49,7 @@ public class Chamado {
     public void setDescricao(String descricao) {
 
         if (descricao == null || descricao.isBlank()) {
-            throw new IllegalArgumentException("É necessário adicionar uma descrição!");
+            throw new IllegalArgumentException("\nÉ necessário adicionar uma descrição!\n");
         }
         this.descricao = descricao;
     }
@@ -60,7 +60,7 @@ public class Chamado {
         if ("ALTA".equals(prioridade) || "MEDIA".equals(prioridade) || "BAIXA".equals(prioridade)) {
             this.prioridade = prioridade;
         } else {
-            throw new IllegalArgumentException("Prioridade Invalida!");
+            throw new IllegalArgumentException("\nPrioridade Invalida!\n");
         }
     }
 
@@ -79,7 +79,7 @@ public class Chamado {
             this.status = novoStatus;
         } else {
             // Lançar exceção
-            throw new IllegalArgumentException("Transição de status inválida!");
+            throw new IllegalArgumentException("\nTransição de status inválida!\n");
         }
     }
 
@@ -89,19 +89,19 @@ public class Chamado {
 
     private void validarId(int id) {
         if (id <= 0) {
-            throw new IllegalArgumentException("ID inválido!");
+            throw new IllegalArgumentException("\nID inválido!\n");
         }
     }
 
     private void validarTitulo(String titulo) {
         if (titulo == null || titulo.isBlank()) {
-            throw new IllegalArgumentException("Não é permitido Título em Branco!");
+            throw new IllegalArgumentException("\nNão é permitido Título em Branco!\n");
         }
     }
 
     private void validarSolicitante(String solicitante) {
         if (solicitante == null || solicitante.isBlank()) {
-            throw new IllegalArgumentException("Não é permitido o nome do solicitante em branco!");
+            throw new IllegalArgumentException("\nNão é permitido o nome do solicitante em branco!\n");
         }
     }
 }

@@ -23,7 +23,7 @@ public class GerenciadorChamados {
                 return chamado;
             }
         }
-        throw new IllegalArgumentException("Chamado não encontrado!");
+        throw new IllegalArgumentException("\nChamado não encontrado!\n");
     }
 
     public void alterarStatusChamado(int id, String novoStatus) {
