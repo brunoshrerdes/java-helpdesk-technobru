@@ -138,3 +138,76 @@ O armazenamento continuará sendo realizado em memória durante a primeira vers�
 Desenvolver um menu interativo no terminal utilizando Scanner, estruturas de repetição e estruturas condicionais, permitindo que o usuário opere o sistema sem modificar o código-fonte.
 
 ---
+
+## 12/12/2026 — Refatoração parcial, homologação e documentação
+
+### Objetivo
+
+Finalizar o desenvolvimento da primeira versão funcional do TechnoBru Help Desk, validar suas funcionalidades e preparar o projeto para publicação.
+
+### Atividades realizadas
+
+- Revisão da implementação da classe Main.
+- Identificação de trechos de código duplicados.
+- Criação do método auxiliar exibirChamado().
+- Reutilização do método nas funcionalidades de listagem e busca por ID.
+- Correção de problemas relacionados ao escopo de variáveis.
+- Revisão das validações e do tratamento de exceções.
+- Realização de 35 testes manuais de homologação.
+- Verificação da integridade dos dados durante a execução.
+- Validação das regras de transição de status.
+- Atualização do diagrama de classes UML.
+- Atualização do README.md.
+- Validação dos comandos de compilação e execução pelo terminal.
+- Envio da versão atualizada do código-fonte ao GitHub.
+
+### Conhecimentos adquiridos
+
+- Refatoração de código.
+- Criação e reutilização de métodos auxiliares.
+- Objetos como parâmetros de métodos.
+- Escopo de variáveis.
+- Referências de objetos.
+- Princípio DRY (Don't Repeat Yourself).
+- Testes de regressão.
+- Homologação de software.
+- Gerenciamento de escopo.
+- Preparação de uma versão para lançamento.
+
+### Resultado da homologação
+
+| Categoria | Testes realizados | Aprovados |
+|---|---:|---:|
+| Menu principal | 5 | 5 |
+| Cadastro de chamados | 7 | 7 |
+| Listagem e busca | 6 | 6 |
+| Alteração de status | 6 | 6 |
+| Encerramento de chamados | 6 | 6 |
+| Integridade dos dados e encerramento | 5 | 5 |
+| **Total** | **35** | **35** |
+
+Todos os cenários previstos no plano de homologação foram aprovados nos testes manuais.
+
+### Decisões técnicas
+
+Foi definido que a primeira versão do sistema será disponibilizada utilizando Java puro, sem frameworks e com armazenamento de dados em memória.
+
+A refatoração completa da classe Main foi adiada para uma versão futura, priorizando a entrega de um sistema funcional e compatível com o nível atual de conhecimento técnico.
+
+Essa decisão permite manter o desenvolvimento incremental do projeto, evitando o aumento desnecessário da complexidade nesta primeira etapa.
+
+As melhorias relacionadas à redução de código duplicado, utilização de Enum e implementação de testes automatizados serão consideradas nas próximas versões.
+
+### Resultado
+
+A primeira versão funcional do TechnoBru Help Desk foi concluída e homologada nos cenários de teste definidos.
+
+O sistema encontra-se em fase de preparação para o lançamento da versão v1.0.0 no GitHub.
+
+### Próximas atividades
+
+- Atualizar o CHANGELOG.md.
+- Revisar a documentação final.
+- Consolidar as alterações no repositório.
+- Criar a tag v1.0.0.
+- Publicar a primeira Release no GitHub.
