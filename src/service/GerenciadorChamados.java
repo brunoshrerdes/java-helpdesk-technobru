@@ -2,7 +2,7 @@ package service;
 import model.Prioridade;
 import java.util.ArrayList;
 import model.Chamado;
-
+import model.Status;
 public class GerenciadorChamados {
     private ArrayList<Chamado> chamados = new ArrayList<>();
     private int proximoId = 1;
@@ -26,7 +26,7 @@ public class GerenciadorChamados {
         throw new IllegalArgumentException("\nChamado não encontrado!\n");
     }
 
-    public void alterarStatusChamado(int id, String novoStatus) {
+    public void alterarStatusChamado(int id, Status novoStatus) {
         // Buscar o chamado pelo ID
         Chamado encontrado = buscarChamadoPorId(id);
         // Alterar o status do chamado encontrado

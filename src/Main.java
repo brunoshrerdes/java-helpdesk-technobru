@@ -3,9 +3,9 @@ import model.Chamado;
 import model.Prioridade;
 import service.GerenciadorChamados;
 import java.util.Scanner;
+import model.Status;
 
 public class Main {
-
     public static void main(String[] args) {
         GerenciadorChamados gerencia = new GerenciadorChamados();
         Scanner scanner = new Scanner(System.in);
@@ -30,11 +30,16 @@ public class Main {
                         System.out.print("Solicitante: ");
                         String solicitante = scanner.nextLine();
                         System.out.print("Prioridade (ALTA | MEDIA | BAIXA): ");
-                        String prioridade = scanner.nextLine().trim().toUpperCase(); //Deixa todo texto em caixa alta
-                        Prioridade nivel = Prioridade.valueOf(prioridade); //Valida a prioridade na classe enum(Prioridade)
+                        String prioridade = scanner.nextLine().trim().toUpperCase(); // Deixa todo texto em caixa alta
+                        Prioridade nivel;
+                        try { // Validação da prioridade retornando mensagem de exceção se nao for valida
+                            nivel = Prioridade.valueOf(prioridade);
+                        } catch (IllegalArgumentException e) {
+                            throw new IllegalArgumentException("\nPrioridade inválida!\n");
+                        }
                         System.out.print("Descrição: ");
                         String descricao = scanner.nextLine();
-                        gerencia.cadastrarChamado(titulo, solicitante, nivel, descricao); //variavel nivel = prioridade
+                        gerencia.cadastrarChamado(titulo, solicitante, nivel, descricao); // variavel nivel = prioridade
                         System.out.println("\nChamado Registrado com sucesso!\n");
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
@@ -47,7 +52,7 @@ public class Main {
                     if (lista.isEmpty()) {
                         System.out.println("\nNenhum chamado cadastrado!\n");
                     } else {
-                        for (Chamado chamado:lista) {                          
+                        for (Chamado chamado : lista) {
                             exibirChamado(chamado);
                         }
                     }
@@ -81,8 +86,16 @@ public class Main {
                         int id = scanner.nextInt();
                         scanner.nextLine();
                         System.out.println("Informe o novo Status: ");
-                        String novoStatus = scanner.nextLine().trim().toUpperCase();
-                        gerencia.alterarStatusChamado(id, novoStatus);
+                        // Deixa em caixa alta(toUpperCase) e Substitui o espaço na string por
+                        // "_"(.replace(" ", "_"))
+                        String novoStatus = scanner.nextLine().trim().toUpperCase().replace(" ", "_");
+                        Status statusConvertido;
+                        try {
+                            statusConvertido = Status.valueOf(novoStatus);
+                        } catch (IllegalArgumentException e) {
+                            throw new IllegalArgumentException("\nStatus invelido!\n");
+                        }
+                        gerencia.alterarStatusChamado(id, statusConvertido);
                         System.out.println("\nAlteração realizada com sucesso!\n");
                     } catch (IllegalArgumentException e) {
                         System.out.println((e.getMessage()));
@@ -129,14 +142,16 @@ public class Main {
         System.out.println("[0] Sair do sistema\n");
         System.out.println("Olá, O que você quer fazer? Digite a opção correspondente.");
     }
-        //Metodo responsavel por exibir a listagem dos chamados e a busca do chamado por ID
+
+    // Metodo responsavel por exibir a listagem dos chamados e a busca de chamado
+    // por ID
     private static void exibirChamado(Chamado chamado) {
         System.out.println("ID: " + chamado.getId());
         System.out.println("Título: " + chamado.getTitulo());
         System.out.println("Solicitante: " + chamado.getSolicitante());
         System.out.println("Prioridade: " + chamado.getPrioridade());
         System.out.println("Descrição: " + chamado.getDescricao());
-        System.out.println("Status: " + chamado.getStatus());
+        System.out.println("Status: " + chamado.getStatus().name().replace("_", " "));
         System.out.println("--------------------------------");
     }
 }
