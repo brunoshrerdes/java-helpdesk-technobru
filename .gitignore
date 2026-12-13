@@ -23,3 +23,9 @@ build/
 # Arquivos do sistema operacional
 .DS_Store
 Thumbs.db
+
+# Bibliotecas e dependências externas
+/lib/
+
+# Arquivos compilados dos testes
+/test-bin/
