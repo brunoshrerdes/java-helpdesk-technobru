@@ -1,5 +1,5 @@
 package service;
-
+import model.Prioridade;
 import java.util.ArrayList;
 import model.Chamado;
 
@@ -7,7 +7,7 @@ public class GerenciadorChamados {
     private ArrayList<Chamado> chamados = new ArrayList<>();
     private int proximoId = 1;
 
-    public void cadastrarChamado(String titulo, String solicitante, String prioridade, String descricao) {
+    public void cadastrarChamado(String titulo, String solicitante, Prioridade prioridade, String descricao) {
         Chamado chamado = new Chamado(proximoId, titulo, solicitante, prioridade, descricao);
         chamados.add(chamado);
         proximoId++;

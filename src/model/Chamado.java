@@ -6,11 +6,11 @@ public class Chamado {
     private String titulo;
     private String descricao;
     private String solicitante;
-    private String prioridade;
+    private Prioridade prioridade;
     private String status = "ABERTO";
 
     // Construtor
-    public Chamado(int id, String titulo, String solicitante, String prioridade, String descricao) {
+    public Chamado(int id, String titulo, String solicitante, Prioridade prioridade, String descricao) {
         validarId(id);
         this.id = id;
         validarTitulo(titulo);
@@ -38,12 +38,19 @@ public class Chamado {
         return solicitante;
     }
 
-    public String getPrioridade() {
+    public Prioridade getPrioridade() {
         return prioridade;
     }
 
     public String getStatus() {
         return status;
+    }
+    // Impede que uma prioridade nula seja atribuída ao chamado.
+    public void setPrioridade(Prioridade prioridade) {
+        if (prioridade == null) {
+            throw new IllegalArgumentException("\nPrioridade inválida!\n");
+        }
+        this.prioridade = prioridade;
     }
 
     public void setDescricao(String descricao) {
@@ -52,16 +59,6 @@ public class Chamado {
             throw new IllegalArgumentException("\nÉ necessário adicionar uma descrição!\n");
         }
         this.descricao = descricao;
-    }
-
-    // Tratando o tipo de PRIORIDADE: Não é permitido inserir outro tipo que seja
-    // diferente de ALTA, MEDIA, BAIXA
-    public void setPrioridade(String prioridade) {
-        if ("ALTA".equals(prioridade) || "MEDIA".equals(prioridade) || "BAIXA".equals(prioridade)) {
-            this.prioridade = prioridade;
-        } else {
-            throw new IllegalArgumentException("\nPrioridade Invalida!\n");
-        }
     }
 
     // Metodo para alterar status do chamado. Exemplo ABERTO direto para RESOLVIDO,

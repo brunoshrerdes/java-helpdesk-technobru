@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import model.Chamado;
+import model.Prioridade;
 import service.GerenciadorChamados;
 import java.util.Scanner;
 
@@ -29,10 +30,11 @@ public class Main {
                         System.out.print("Solicitante: ");
                         String solicitante = scanner.nextLine();
                         System.out.print("Prioridade (ALTA | MEDIA | BAIXA): ");
-                        String prioridade = scanner.nextLine().trim().toUpperCase();
+                        String prioridade = scanner.nextLine().trim().toUpperCase(); //Deixa todo texto em caixa alta
+                        Prioridade nivel = Prioridade.valueOf(prioridade); //Valida a prioridade na classe enum(Prioridade)
                         System.out.print("Descrição: ");
                         String descricao = scanner.nextLine();
-                        gerencia.cadastrarChamado(titulo, solicitante, prioridade, descricao);
+                        gerencia.cadastrarChamado(titulo, solicitante, nivel, descricao); //variavel nivel = prioridade
                         System.out.println("\nChamado Registrado com sucesso!\n");
                     } catch (IllegalArgumentException e) {
                         System.out.println(e.getMessage());
