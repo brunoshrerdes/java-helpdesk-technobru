@@ -1,42 +1,49 @@
-
 # TechnoBru Help Desk
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![JUnit](https://img.shields.io/badge/JUnit-25A162?style=for-the-badge&logo=junit5&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![Versão](https://img.shields.io/badge/Versão-1.0.0-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Homologado-success?style=for-the-badge)
+![Versão](https://img.shields.io/badge/Versão-1.1.0-blue?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-blue?style=for-the-badge)
+![Testes](https://img.shields.io/badge/Testes-30%2F30-success?style=for-the-badge)
 
 ## Sobre o projeto
 
-O TechnoBru Help Desk é um sistema de gerenciamento de chamados técnicos desenvolvido em Java, com foco na aplicação prática de programação orientada a objetos (POO), boas práticas de desenvolvimento e engenharia de software.
+O TechnoBru Help Desk é um sistema de gerenciamento de chamados técnicos desenvolvido em Java, com foco na aplicação prática de programação orientada a objetos (POO), engenharia de software, qualidade de código e testes automatizados.
 
 O sistema permite cadastrar, consultar, listar e gerenciar chamados técnicos, acompanhando todo o ciclo de vida de um atendimento, desde sua abertura até o encerramento.
 
-A primeira versão foi desenvolvida em Java puro, sem utilização de frameworks, com interface interativa pelo terminal e armazenamento de dados em memória.
+A versão atual utiliza Java puro, com interface interativa pelo terminal e armazenamento de dados em memória. A versão 1.1.0 introduz melhorias estruturais, tipos enumerados, validações reutilizáveis e testes unitários automatizados com JUnit.
 
-O projeto é autoral e será desenvolvido incrementalmente, acompanhando a evolução dos conhecimentos adquiridos durante minha formação em Análise e Desenvolvimento de Sistemas e meus estudos de programação.
+O projeto é autoral e será desenvolvido incrementalmente, acompanhando a evolução dos conhecimentos adquiridos durante minha formação em Análise e Desenvolvimento de Sistemas e meus estudos de desenvolvimento de software.
+
+A proposta é evoluir para uma aplicação web completa, utilizando MySQL, Spring Boot, API REST e tecnologias frontend.
 
 ## Funcionalidades
 
 - [x] Menu interativo pelo terminal
 - [x] Cadastro de chamados técnicos
-- [x] Geração automática de identificadores
+- [x] Geração automática e sequencial de identificadores
 - [x] Listagem de chamados
 - [x] Consulta de chamados por ID
 - [x] Alteração de status
 - [x] Encerramento de chamados
 - [x] Validação dos dados cadastrados
-- [x] Tratamento de exceções
-- [x] Validação de entradas numéricas
-- [x] Normalização de prioridades e status
-- [x] Controle do ciclo de vida dos chamados
+- [x] Tratamento de exceções com mensagens personalizadas
+- [x] Validação centralizada de entradas numéricas
+- [x] Normalização das entradas de prioridade e status
+- [x] Classificação de prioridades utilizando Enum
+- [x] Controle do ciclo de vida utilizando Enum
+- [x] Proteção da estrutura da coleção interna
+- [x] Preservação da sequência de IDs após cadastros inválidos
 
 ## Tecnologias e ferramentas utilizadas
 
 | Tecnologia | Finalidade |
 |---|---|
 | Java | Desenvolvimento da aplicação |
+| JUnit | Testes unitários automatizados |
 | Git | Controle de versão |
 | GitHub | Hospedagem e gerenciamento do repositório |
 | UML | Modelagem do sistema |
@@ -45,7 +52,7 @@ O projeto é autoral e será desenvolvido incrementalmente, acompanhando a evolu
 
 ## Conceitos aplicados
 
-Durante o desenvolvimento do projeto, foram aplicados os seguintes conceitos:
+### Programação Java
 
 - Programação orientada a objetos (POO)
 - Encapsulamento
@@ -53,29 +60,73 @@ Durante o desenvolvimento do projeto, foram aplicados os seguintes conceitos:
 - Construtores
 - Métodos e parâmetros
 - Getters e setters
+- Modificadores de acesso
 - Coleções com ArrayList
+- Generics
+- Tipos enumerados (Enum)
+- Segurança de tipos (Type Safety)
+- Expressões lambda
 - Estruturas condicionais e de repetição
-- Tratamento de exceções com try/catch
+- Tratamento e propagação de exceções
 - Validação de dados
+- Conversão de tipos
+- Cópia superficial de coleções (Shallow Copy)
+
+### Engenharia de software
+
+- Levantamento e análise de requisitos
+- Definição de regras de negócio
+- Modelagem UML
 - Separação de responsabilidades
 - Princípio DRY (Don't Repeat Yourself)
-- Modelagem UML
-- Levantamento de requisitos
-- Definição de regras de negócio
-- Testes manuais de software
-- Versionamento com Git
+- Reutilização de métodos
+- Refatoração de código
+- Documentação técnica
+- Desenvolvimento incremental
+
+### Qualidade de software
+
+- Testes manuais de homologação
+- Testes unitários automatizados com JUnit
+- Testes de regressão
+- Isolamento de cenários de teste
+- Validação de comportamentos esperados
+- Validação de exceções
+
+### Versionamento
+
+- Controle de versão com Git
+- Gerenciamento de branches
+- Conventional Commits
+- Versionamento semântico (Semantic Versioning)
+- Gerenciamento de releases no GitHub
 
 ## Arquitetura do sistema
 
-O sistema possui uma estrutura organizada em três classes principais, com responsabilidades distintas.
+O sistema possui uma estrutura organizada em três classes principais e dois tipos enumerados, com responsabilidades distintas.
 
-| Classe | Responsabilidade |
-|---|---|
-| Main | Interface com o usuário, menu interativo e tratamento das entradas. |
-| Chamado | Representação dos chamados técnicos, validação dos atributos e controle das transições de status. |
-| GerenciadorChamados | Gerenciamento da coleção de chamados, geração de IDs, cadastro, consulta e operações sobre os chamados. |
+| Componente | Tipo | Responsabilidade |
+|---|---|---|
+| Main | Classe | Interface com o usuário, menu interativo, validação de entradas e apresentação das informações. |
+| Chamado | Classe | Representação dos chamados técnicos, validação dos atributos e controle das transições de status. |
+| GerenciadorChamados | Classe | Gerenciamento da coleção de chamados, geração de IDs, cadastro, consulta e operações sobre os chamados. |
+| Prioridade | Enum | Representação das prioridades permitidas. |
+| Status | Enum | Representação dos estados do ciclo de vida dos chamados. |
 
-A separação de responsabilidades facilita a manutenção do código e a implementação de novas funcionalidades em versões futuras.
+### Visão geral da arquitetura
+
+```mermaid
+flowchart TD
+    U[Usuário] --> M[Main - Interface]
+    M --> G[GerenciadorChamados - Serviço]
+    M --> C[Chamado - Modelo]
+    G --> C
+    C --> P[Enum Prioridade]
+    C --> S[Enum Status]
+    G --> A[ArrayList - Armazenamento em memória]
+```
+
+A separação de responsabilidades facilita a manutenção do código, a execução de testes unitários e a integração de novas tecnologias em versões futuras.
 
 ## Estrutura do projeto
 
@@ -83,41 +134,66 @@ A separação de responsabilidades facilita a manutenção do código e a implem
 java-helpdesk-technobru/
 ├── docs/
 │   ├── uml/
+│   │   ├── diagrama-de-atividade.svg
+│   │   ├── diagrama-de-caso-de-uso.svg
+│   │   ├── diagrama-de-classe.svg
+│   │   └── diagrama-de-estados-do-chamado.svg
 │   ├── requisitos.md
 │   ├── regras-de-negocio.md
-│   └── diario-desenvolvimento.md
+│   ├── diario-desenvolvimento.md
+│   └── testes.md
 ├── src/
 │   ├── model/
-│   │   └── Chamado.java
+│   │   ├── Chamado.java
+│   │   ├── Prioridade.java
+│   │   └── Status.java
 │   ├── service/
 │   │   └── GerenciadorChamados.java
 │   └── Main.java
+├── test/
+│   ├── ChamadoTest.java
+│   └── GerenciadorChamadosTest.java
 ├── .gitignore
 ├── CHANGELOG.md
 └── README.md
 ```
 
+As dependências externas utilizadas localmente são armazenadas na pasta lib, que não é versionada no GitHub.
+
 ## Regras de negócio
 
 - Cada chamado possui um identificador único durante a execução do sistema.
+- Os identificadores são números inteiros positivos, gerados sequencialmente.
 - Todo chamado é iniciado com o status ABERTO.
 - O título, o solicitante e a descrição são obrigatórios.
-- As prioridades permitidas são ALTA, MEDIA e BAIXA.
+- Os campos obrigatórios de texto não podem ser nulos, vazios ou compostos exclusivamente por espaços em branco.
+- As prioridades e os status devem corresponder aos tipos enumerados definidos.
 - As alterações de status devem respeitar a sequência definida pelo sistema.
 - Somente chamados resolvidos podem ser encerrados.
 - Chamados encerrados não podem ser reabertos.
-- Cadastros inválidos não devem ser armazenados.
+- Transições inválidas devem preservar o estado atual do chamado.
+- Cadastros inválidos não devem ser armazenados nem consumir identificadores.
+
+### Classificação de prioridades
+
+| Prioridade | Descrição |
+|---|---|
+| ALTA | Problemas críticos ou com impacto significativo nas atividades. |
+| MEDIA | Problemas que afetam parcialmente as atividades. |
+| BAIXA | Solicitações ou problemas de menor impacto operacional. |
+
+A versão atual não realiza ordenação automática dos atendimentos por prioridade.
 
 ### Ciclo de vida dos chamados
 
 ```mermaid
 flowchart LR
-    A[ABERTO] --> B[EM ANDAMENTO]
+    A[ABERTO] --> B[EM ATENDIMENTO]
     B --> C[RESOLVIDO]
     C --> D[ENCERRADO]
 ```
 
-As transições devem respeitar essa sequência, impedindo alterações indevidas no ciclo de atendimento.
+As transições devem respeitar essa sequência, impedindo alterações indevidas, retorno a estados anteriores e reabertura de chamados encerrados.
 
 ## Demonstração do sistema
 
@@ -151,8 +227,9 @@ Status: ABERTO
 
 ### Pré-requisitos
 
-- JDK 11 ou superior
-- Git
+- JDK 11 ou superior para execução da aplicação.
+- Git.
+- Visual Studio Code com suporte ao Java (opcional).
 
 ### 1. Clonar o repositório
 
@@ -180,7 +257,11 @@ java -cp bin Main
 
 O sistema também pode ser executado diretamente pelo Visual Studio Code, utilizando as extensões de suporte ao Java.
 
-## Testes e homologação
+## Testes e qualidade de software
+
+O TechnoBru Help Desk utiliza testes manuais e automatizados para validar suas funcionalidades e regras de negócio.
+
+### Testes manuais — v1.0.0
 
 A primeira versão do sistema foi submetida a 35 testes manuais de homologação, realizados em 12/12/2026.
 
@@ -191,86 +272,4 @@ A primeira versão do sistema foi submetida a 35 testes manuais de homologação
 | Listagem e busca | 6 | 6 |
 | Alteração de status | 6 | 6 |
 | Encerramento de chamados | 6 | 6 |
-| Integridade dos dados e encerramento | 5 | 5 |
-| **Total** | **35** | **35** |
-
-**Resultado: 100% de aprovação nos cenários de homologação executados.**
-
-Os testes contemplaram operações válidas, entradas inválidas, tratamento de exceções, regras de negócio e integridade dos dados durante a execução da aplicação.
-
-## Documentação
-
-O projeto possui documentação técnica elaborada durante suas etapas de planejamento e desenvolvimento.
-
-- [Requisitos do sistema](docs/requisitos.md)
-- [Regras de negócio](docs/regras-de-negocio.md)
-- [Diagramas UML](docs/uml/)
-- [Diário de desenvolvimento](docs/diario-desenvolvimento.md)
-- [Histórico de alterações](CHANGELOG.md)
-
-## Limitações da versão atual
-
-A versão 1.0.0 possui algumas limitações previstas em seu escopo inicial:
-
-- Armazenamento de dados exclusivamente em memória.
-- Os chamados são descartados ao encerrar a aplicação.
-- Interface disponível somente pelo terminal.
-- Ausência de autenticação e controle de acesso.
-- Ausência de integração com banco de dados.
-- Testes realizados manualmente.
-
-Essas limitações serão abordadas gradualmente nas próximas versões do projeto.
-
-## Roadmap
-
-### v1.0.0 — Sistema funcional em Java
-
-- [x] Planejamento e levantamento de requisitos
-- [x] Modelagem UML
-- [x] Implementação das classes
-- [x] Desenvolvimento do menu interativo
-- [x] Implementação das regras de negócio
-- [x] Validação de entradas e tratamento de exceções
-- [x] Testes de homologação
-
-### v1.1.0 — Qualidade de código
-
-- [ ] Refatoração da classe Main
-- [ ] Redução de código duplicado
-- [ ] Implementação de Enum
-- [ ] Testes automatizados com JUnit
-- [ ] Melhorias na organização do código
-
-### v1.2.0 — Persistência de dados
-
-- [ ] Modelagem de banco de dados
-- [ ] Integração com MySQL
-- [ ] Conexão com JDBC
-- [ ] Persistência dos chamados
-
-### v2.0.0 — Backend e API REST
-
-- [ ] Implementação com Spring Boot
-- [ ] Desenvolvimento de API REST
-- [ ] Arquitetura em camadas
-- [ ] Autenticação e controle de acesso
-
-### v3.0.0 — Sistema web
-
-- [ ] Desenvolvimento da interface web
-- [ ] HTML, CSS e JavaScript
-- [ ] Integração entre frontend e backend
-- [ ] Utilização de Docker
-
-O roadmap poderá sofrer alterações conforme a evolução técnica e os requisitos do projeto.
-
-## Autor
-
-**Bruno S. Shrerdes**
-
-Estudante de Análise e Desenvolvimento de Sistemas e profissional da área de Tecnologia da Informação, direcionando meus estudos para o desenvolvimento de software.
-
-Projeto autoral — **TechnoBru**.
-
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brunoshrerdes)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/bruno-shrerdes/)
+| Integridade

@@ -1,4 +1,3 @@
-
 # Changelog
 
 Todas as alterações relevantes do TechnoBru Help Desk serão documentadas neste arquivo.
@@ -6,6 +5,74 @@ Todas as alterações relevantes do TechnoBru Help Desk serão documentadas nest
 O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
+
+Melhorias estruturais e implementação de testes automatizados, preparando o sistema para a futura integração com banco de dados e desenvolvimento de uma aplicação web.
+
+### Adicionado
+
+- Enum Prioridade para representação das prioridades ALTA, MEDIA e BAIXA.
+- Enum Status para representação dos estados do ciclo de vida dos chamados.
+- Método auxiliar lerInteiro() para leitura e validação de entradas numéricas.
+- Método auxiliar converterPrioridade() para conversão de entradas em tipos enumerados.
+- Métodos específicos para execução das funcionalidades do menu principal.
+- Configuração do ambiente de testes utilizando JUnit.
+- Classe ChamadoTest com 20 testes unitários automatizados.
+- Classe GerenciadorChamadosTest com 10 testes unitários automatizados.
+- Documento testes.md com os cenários, resultados e instruções de execução dos testes.
+- Histórico de revisões no documento de requisitos.
+- Planejamento de evolução das próximas versões.
+
+### Alterado
+
+- Substituição das Strings de prioridade e status por Enums.
+- Alteração da nomenclatura EM ANDAMENTO para EM ATENDIMENTO.
+- Adequação dos atributos, construtores e métodos aos novos tipos enumerados.
+- Revisão das regras de transição de status.
+- Centralização da leitura e validação de entradas numéricas.
+- Simplificação do método main().
+- Extração das funcionalidades do menu para métodos específicos.
+- Melhoria das mensagens de exceção apresentadas ao usuário.
+- Melhoria da apresentação dos status no terminal.
+- Atualização do arquivo .gitignore para dependências externas e arquivos compilados dos testes.
+- Atualização do levantamento de requisitos.
+- Atualização das regras de negócio.
+- Atualização do diário de desenvolvimento.
+- Atualização do diagrama de classes UML.
+- Atualização do diagrama de atividades.
+- Revisão do diagrama de casos de uso.
+
+### Homologação
+
+- 20 testes unitários da classe Chamado executados e aprovados.
+- 10 testes unitários da classe GerenciadorChamados executados e aprovados.
+- Total de 30 testes automatizados aprovados.
+- 100% de aprovação nos cenários automatizados executados.
+- Validação da criação de chamados e dos atributos obrigatórios.
+- Validação das transições de status.
+- Validação da geração automática e sequencial de identificadores.
+- Validação das operações de cadastro, busca, listagem e encerramento.
+- Validação da proteção da estrutura da coleção interna.
+- Realização de testes manuais durante as etapas de refatoração.
+
+### Limitações conhecidas
+
+- Armazenamento de dados exclusivamente em memória.
+- Ausência de persistência em banco de dados.
+- Interface disponível somente pelo terminal.
+- Ausência de autenticação e controle de acesso.
+- Gerenciamento manual das dependências externas.
+- Ausência de medição de cobertura de código.
+- Testes automatizados concentrados nas classes de modelo e serviço.
+- Interface do terminal validada manualmente.
+
+### Próximas implementações
+
+- Modelagem do banco de dados.
+- Integração com MySQL.
+- Persistência de dados utilizando JDBC.
+- Implementação da camada de acesso a dados.
+
+---
 
 ## [1.0.0] - 2026-12-12
 
