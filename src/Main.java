@@ -14,13 +14,12 @@ public class Main {
             exibirMenu();
             // Valida se a opção do menu é valida. Se o dado inserido não for valido é
             // descartada e retorna para o menu(while)
-            if (!scanner.hasNextInt()) {
-                System.out.println("\nInforme uma opção valida!!\n");
-                scanner.nextLine();
+            try {
+                opcao = lerInteiro(scanner, "Informe uma opção: ");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
                 continue;
             }
-            opcao = scanner.nextInt();
-            scanner.nextLine();
             switch (opcao) {
                 case 1:
                     try {
@@ -60,14 +59,7 @@ public class Main {
                 case 3:
                     try {
                         System.out.println("Buscar chamado por ID");
-                        System.out.println("Informe o ID: ");
-                        if (!scanner.hasNextInt()) {
-                            System.out.println("\nInforme um ID válido\n");
-                            scanner.nextLine();
-                            break;
-                        }
-                        int id = scanner.nextInt();
-                        scanner.nextLine();
+                        int id = lerInteiro(scanner, "Informe o ID: ");
                         Chamado encontrado = gerencia.buscarChamadoPorId(id);
                         exibirChamado(encontrado);
                     } catch (IllegalArgumentException e) {
@@ -77,41 +69,27 @@ public class Main {
                 case 4:
                     System.out.println("ALTERAÇÃO DE STATUS");
                     try {
-                        System.out.println("Informe o ID: ");
-                        if (!scanner.hasNextInt()) {
-                            System.out.println("\nInforme um ID válido!\n");
-                            scanner.nextLine();
-                            break;
-                        }
-                        int id = scanner.nextInt();
-                        scanner.nextLine();
+                        int id = lerInteiro(scanner, "Informe o ID: ");
                         System.out.println("Informe o novo Status: ");
-                        // Deixa em caixa alta(toUpperCase) e Substitui o espaço na string por
-                        // "_"(.replace(" ", "_"))
+                        // Deixa em caixa alta(toUpperCase) e Substitui o espaço na string
+                        // por"_"(.replace(" ", "_"))
                         String novoStatus = scanner.nextLine().trim().toUpperCase().replace(" ", "_");
                         Status statusConvertido;
                         try {
                             statusConvertido = Status.valueOf(novoStatus);
                         } catch (IllegalArgumentException e) {
-                            throw new IllegalArgumentException("\nStatus invelido!\n");
+                            throw new IllegalArgumentException("\nStatus inválido!\n");
                         }
                         gerencia.alterarStatusChamado(id, statusConvertido);
                         System.out.println("\nAlteração realizada com sucesso!\n");
                     } catch (IllegalArgumentException e) {
-                        System.out.println((e.getMessage()));
+                        System.out.println(e.getMessage());
                     }
                     break;
                 case 5:
                     System.out.println("ENCERRAMENTO DE CHAMADO");
                     try {
-                        System.out.println("Informe o ID: ");
-                        if (!scanner.hasNextInt()) {
-                            System.out.println("\nInforme um ID válido!\n");
-                            scanner.nextLine();
-                            break;
-                        }
-                        int id = scanner.nextInt();
-                        scanner.nextLine();
+                        int id = lerInteiro(scanner, "Informe o ID: ");
                         gerencia.encerrarChamado(id);
                         System.out.println("\nChamado encerrado com sucesso!\n");
                     } catch (IllegalArgumentException e) {
@@ -140,7 +118,6 @@ public class Main {
         System.out.println("[4] Alterar status do chamado");
         System.out.println("[5] Encerrar chamado");
         System.out.println("[0] Sair do sistema\n");
-        System.out.println("Olá, O que você quer fazer? Digite a opção correspondente.");
     }
 
     // Metodo responsavel por exibir a listagem dos chamados e a busca de chamado
@@ -153,5 +130,16 @@ public class Main {
         System.out.println("Descrição: " + chamado.getDescricao());
         System.out.println("Status: " + chamado.getStatus().name().replace("_", " "));
         System.out.println("--------------------------------");
+    }
+
+    private static int lerInteiro(Scanner scanner, String mensagem) {
+        System.out.println(mensagem);
+        if (!scanner.hasNextInt()) {
+            scanner.nextLine();
+            throw new IllegalArgumentException("\nInforme um número inteiro válido!\n");
+        }
+        int numero = scanner.nextInt();
+        scanner.nextLine();
+        return numero;
     }
 }
