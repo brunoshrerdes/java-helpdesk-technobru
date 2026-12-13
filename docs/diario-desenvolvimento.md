@@ -211,3 +211,168 @@ O sistema encontra-se em fase de preparação para o lançamento da versão v1.0
 - Consolidar as alterações no repositório.
 - Criar a tag v1.0.0.
 - Publicar a primeira Release no GitHub.
+
+---
+
+## 13/12/2026 — Melhorias estruturais e implementação de testes automatizados
+
+### Objetivo
+
+Iniciar o desenvolvimento da versão v1.1.0 do TechnoBru Help Desk, aprimorando a organização do código, a segurança dos tipos de dados, o tratamento de exceções e a confiabilidade das regras de negócio antes da integração com banco de dados.
+
+### Atividades desenvolvidas
+
+#### Versionamento
+
+- Consolidação da versão v1.0.0 como primeira versão estável do sistema.
+- Criação da branch develop para o desenvolvimento de novas funcionalidades e melhorias.
+- Separação entre a versão estável e a versão em desenvolvimento.
+- Organização dos commits de acordo com suas responsabilidades.
+
+#### Melhorias nas classes de modelo e serviço
+
+- Criação do Enum Prioridade.
+- Criação do Enum Status.
+- Substituição das Strings de prioridade e status por tipos enumerados.
+- Alteração da nomenclatura EM ANDAMENTO para EM ATENDIMENTO.
+- Adequação dos atributos, construtores e métodos aos novos tipos.
+- Revisão das regras de transição de status.
+- Aprimoramento do tratamento de exceções.
+- Personalização das mensagens de erro.
+
+#### Refatoração da classe Main
+
+- Identificação de trechos de código repetidos.
+- Centralização da leitura e validação de números inteiros.
+- Criação do método auxiliar lerInteiro().
+- Criação do método converterPrioridade().
+- Extração das funcionalidades do menu para métodos específicos:
+  - cadastrarChamado().
+  - listarChamados().
+  - buscarChamado().
+  - alterarStatus().
+  - encerrarChamado().
+- Simplificação do método main().
+- Melhoria da legibilidade e organização do código.
+- Formatação dos status para apresentação no terminal.
+- Realização de testes manuais após as alterações.
+
+#### Implementação de testes automatizados
+
+- Configuração do JUnit no Visual Studio Code.
+- Organização das dependências externas na pasta lib.
+- Criação da pasta test.
+- Configuração dos pacotes das classes de teste.
+- Implementação da classe ChamadoTest.
+- Implementação da classe GerenciadorChamadosTest.
+- Criação de métodos auxiliares para preparação dos testes.
+- Implementação de 30 testes unitários automatizados.
+- Execução e aprovação dos testes das duas classes.
+- Atualização do arquivo .gitignore para evitar o versionamento das dependências externas.
+
+#### Documentação técnica
+
+- Atualização do levantamento de requisitos.
+- Atualização das regras de negócio.
+- Criação do documento testes.md.
+- Registro dos cenários e resultados dos testes automatizados.
+- Atualização do diário de desenvolvimento.
+
+### Conhecimentos adquiridos e conceitos aplicados
+
+- Tipos enumerados (Enum).
+- Segurança de tipos (Type Safety).
+- Conversão de Strings para Enums utilizando valueOf().
+- Utilização dos métodos name(), replace(), trim() e toUpperCase().
+- Tratamento e propagação de exceções.
+- Extração e reutilização de métodos.
+- Princípio DRY (Don't Repeat Yourself).
+- Separação de responsabilidades.
+- Refatoração de código.
+- Expressões lambda.
+- Testes unitários automatizados.
+- Framework JUnit.
+- Anotação @Test.
+- Anotação @BeforeEach.
+- Método assertEquals().
+- Método assertThrows().
+- Método assertTrue().
+- Isolamento e independência dos testes.
+- Testes de regressão.
+- Gerenciamento manual de dependências.
+- Organização de branches.
+- Versionamento semântico (Semantic Versioning).
+- Convenções de mensagens de commit (Conventional Commits).
+
+### Resultado dos testes automatizados
+
+| Categoria | Testes realizados | Aprovados |
+|---|---:|---:|
+| Criação de chamados | 2 | 2 |
+| Validação de atributos | 9 | 9 |
+| Alteração de atributos | 2 | 2 |
+| Transições de status | 7 | 7 |
+| Cadastro e geração de identificadores | 3 | 3 |
+| Busca e listagem | 4 | 4 |
+| Alteração e encerramento pelo gerenciador | 3 | 3 |
+| **Total** | **30** | **30** |
+
+Todos os testes automatizados foram aprovados durante as execuções individuais das classes de teste.
+
+A aprovação dos cenários demonstra que os comportamentos avaliados estão funcionando conforme o esperado, sem representar uma garantia de cobertura integral do código-fonte.
+
+### Dificuldades encontradas e soluções aplicadas
+
+| Dificuldade | Solução |
+|---|---|
+| Conversão de entradas do usuário para Enums. | Utilização de valueOf() e tratamento de IllegalArgumentException. |
+| Apresentação do status EM_ATENDIMENTO no terminal. | Utilização dos métodos name() e replace(). |
+| Repetição das validações numéricas. | Criação do método reutilizável lerInteiro(). |
+| Crescimento da complexidade da classe Main. | Extração das funcionalidades para métodos específicos. |
+| Configuração inicial do JUnit. | Instalação e configuração da biblioteca de testes no VS Code. |
+| Incompatibilidade na declaração do pacote das classes de teste. | Adequação da declaração package à estrutura reconhecida pelo projeto. |
+| Identificação dos comandos de execução dos testes. | Utilização dos recursos do Test Runner for Java. |
+
+### Decisões técnicas
+
+Foi definido que a versão v1.1.0 será destinada à consolidação das principais melhorias estruturais e à implementação de testes automatizados, preservando as funcionalidades existentes na versão anterior.
+
+Também foi estabelecida uma estratégia de desenvolvimento incremental orientada à entrega de um sistema completo.
+
+A prioridade das próximas versões será a implementação das tecnologias essenciais para o funcionamento de uma aplicação web, incluindo:
+
+- MySQL.
+- JDBC.
+- Maven.
+- Spring Boot.
+- API REST.
+- HTML, CSS e JavaScript.
+- Autenticação e controle de permissões.
+- Docker.
+
+Refatorações complementares e melhorias estruturais mais avançadas serão realizadas posteriormente, evitando o refinamento prematuro do sistema.
+
+As regras de negócio e os testes automatizados existentes deverão servir como referência durante a implementação das próximas tecnologias.
+
+### Resultado
+
+As melhorias estruturais previstas para a versão v1.1.0 foram implementadas.
+
+O projeto passou a contar com tipos enumerados, validações reutilizáveis, melhor organização das funcionalidades e 30 testes unitários automatizados aprovados.
+
+A versão encontra-se em fase de consolidação da documentação e preparação para lançamento.
+
+### Próximas atividades
+
+- Atualizar o diagrama de classes UML.
+- Atualizar o diagrama de estados.
+- Revisar o diagrama de atividades.
+- Revisar o diagrama de casos de uso.
+- Atualizar o CHANGELOG.md.
+- Atualizar o README.md.
+- Consolidar as alterações na branch develop.
+- Integrar as alterações à branch main.
+- Criar a tag v1.1.0.
+- Publicar a Release v1.1.0 no GitHub.
+- Iniciar a modelagem do banco de dados MySQL.
+- Implementar a persistência dos chamados utilizando JDBC.
