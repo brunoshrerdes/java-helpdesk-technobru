@@ -5,8 +5,10 @@
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
 ![Versão](https://img.shields.io/badge/Versão-1.1.0-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-blue?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Homologado-success?style=for-the-badge)
 ![Testes](https://img.shields.io/badge/Testes-30%2F30-success?style=for-the-badge)
+
+> Sistema de gerenciamento de chamados técnicos desenvolvido em Java, com 30 testes unitários automatizados aprovados, documentação técnica e modelagem UML.
 
 ## Sobre o projeto
 
@@ -158,7 +160,9 @@ java-helpdesk-technobru/
 └── README.md
 ```
 
-As dependências externas utilizadas localmente são armazenadas na pasta lib, que não é versionada no GitHub.
+As dependências externas utilizadas localmente são armazenadas na pasta `lib/`, que não é versionada no GitHub.
+
+Os arquivos compilados são armazenados nas pastas `bin/` e `test-bin/`.
 
 ## Regras de negócio
 
@@ -272,4 +276,81 @@ A primeira versão do sistema foi submetida a 35 testes manuais de homologação
 | Listagem e busca | 6 | 6 |
 | Alteração de status | 6 | 6 |
 | Encerramento de chamados | 6 | 6 |
-| Integridade
+| Integridade dos dados e encerramento | 5 | 5 |
+| **Total** | **35** | **35** |
+
+**Resultado: 100% de aprovação nos cenários de homologação executados na versão 1.0.0.**
+
+Os testes contemplaram operações válidas, entradas inválidas, tratamento de exceções, regras de negócio e integridade dos dados durante a execução da aplicação.
+
+### Testes automatizados — v1.1.0
+
+A versão 1.1.0 introduz testes unitários automatizados utilizando JUnit.
+
+| Classe de teste | Executados | Aprovados | Falhas |
+|---|---:|---:|---:|
+| ChamadoTest | 20 | 20 | 0 |
+| GerenciadorChamadosTest | 10 | 10 | 0 |
+| **Total** | **30** | **30** | **0** |
+
+**Resultado: 100% de aprovação nos cenários automatizados executados em 13/12/2026.**
+
+Os testes foram executados inicialmente pelo Visual Studio Code e posteriormente validados em uma execução conjunta pelo terminal, utilizando JUnit Platform Console Standalone 1.14.5.
+
+### Resultado consolidado da execução pelo terminal
+
+| Indicador | Resultado |
+|---|---:|
+| Testes encontrados | 30 |
+| Testes executados | 30 |
+| Testes aprovados | 30 |
+| Testes reprovados | 0 |
+| Testes ignorados | 0 |
+| Testes interrompidos | 0 |
+| Tempo de execução registrado | 121 ms |
+| Taxa de aprovação | 100% |
+
+### Cenários contemplados
+
+- Criação de chamados.
+- Validação dos atributos obrigatórios.
+- Alteração de prioridade e descrição.
+- Transições válidas e inválidas de status.
+- Geração automática e sequencial de identificadores.
+- Preservação de IDs após cadastros inválidos.
+- Busca e listagem de chamados.
+- Proteção da estrutura da coleção interna.
+- Encerramento de chamados.
+
+### Recursos utilizados nos testes
+
+- Anotação `@Test`.
+- Anotação `@BeforeEach`.
+- Método `assertEquals()`.
+- Método `assertThrows()`.
+- Método `assertTrue()`.
+
+### Exemplo de teste automatizado
+
+```java
+@Test
+void deveCriarChamadoComStatusAberto() {
+    Chamado chamado = new Chamado(
+        1,
+        "Problema na impressora",
+        "Bruno",
+        Prioridade.ALTA,
+        "Impressora não funciona"
+    );
+
+    assertEquals(Status.ABERTO, chamado.getStatus());
+}
+```
+
+### Como executar os testes
+
+#### Pré-requisitos
+
+- JDK compatível com o projeto e com a versão do JUnit utilizada.
+- JUnit Platform Console Standalone 1.14.5.
+- Arquivos de teste
