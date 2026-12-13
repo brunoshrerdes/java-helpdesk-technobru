@@ -22,79 +22,19 @@ public class Main {
             }
             switch (opcao) {
                 case 1:
-                    try {
-                        System.out.println("CADASTRO DE CHAMADO");
-                        System.out.print("Titulo: ");
-                        String titulo = scanner.nextLine();
-                        System.out.print("Solicitante: ");
-                        String solicitante = scanner.nextLine();
-                        System.out.print("Prioridade (ALTA | MEDIA | BAIXA): ");
-                        String prioridade = scanner.nextLine().trim().toUpperCase(); // Deixa todo texto em caixa alta
-                        Prioridade nivel;
-                        try { // Validação da prioridade retornando mensagem de exceção se nao for valida
-                            nivel = Prioridade.valueOf(prioridade);
-                        } catch (IllegalArgumentException e) {
-                            throw new IllegalArgumentException("\nPrioridade inválida!\n");
-                        }
-                        System.out.print("Descrição: ");
-                        String descricao = scanner.nextLine();
-                        gerencia.cadastrarChamado(titulo, solicitante, nivel, descricao); // variavel nivel = prioridade
-                        System.out.println("\nChamado Registrado com sucesso!\n");
-                    } catch (IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
-                    }
-
+                    cadastrarChamado(scanner, gerencia);
                     break;
                 case 2:
-                    System.out.println("Listar chamados");
-                    ArrayList<Chamado> lista = gerencia.listarChamados();
-                    if (lista.isEmpty()) {
-                        System.out.println("\nNenhum chamado cadastrado!\n");
-                    } else {
-                        for (Chamado chamado : lista) {
-                            exibirChamado(chamado);
-                        }
-                    }
+                    listarChamados(gerencia);
                     break;
                 case 3:
-                    try {
-                        System.out.println("Buscar chamado por ID");
-                        int id = lerInteiro(scanner, "Informe o ID: ");
-                        Chamado encontrado = gerencia.buscarChamadoPorId(id);
-                        exibirChamado(encontrado);
-                    } catch (IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
-                    }
+                    buscarChamado(scanner, gerencia);
                     break;
                 case 4:
-                    System.out.println("ALTERAÇÃO DE STATUS");
-                    try {
-                        int id = lerInteiro(scanner, "Informe o ID: ");
-                        System.out.println("Informe o novo Status: ");
-                        // Deixa em caixa alta(toUpperCase) e Substitui o espaço na string
-                        // por"_"(.replace(" ", "_"))
-                        String novoStatus = scanner.nextLine().trim().toUpperCase().replace(" ", "_");
-                        Status statusConvertido;
-                        try {
-                            statusConvertido = Status.valueOf(novoStatus);
-                        } catch (IllegalArgumentException e) {
-                            throw new IllegalArgumentException("\nStatus inválido!\n");
-                        }
-                        gerencia.alterarStatusChamado(id, statusConvertido);
-                        System.out.println("\nAlteração realizada com sucesso!\n");
-                    } catch (IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
-                    }
+                    alterarStatus(scanner, gerencia);
                     break;
                 case 5:
-                    System.out.println("ENCERRAMENTO DE CHAMADO");
-                    try {
-                        int id = lerInteiro(scanner, "Informe o ID: ");
-                        gerencia.encerrarChamado(id);
-                        System.out.println("\nChamado encerrado com sucesso!\n");
-                    } catch (IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
-                    }
+                    encerrarChamado(scanner, gerencia);
                     break;
                 case 0:
                     System.out.println("\nSair do sistema\n");
@@ -120,8 +60,7 @@ public class Main {
         System.out.println("[0] Sair do sistema\n");
     }
 
-    // Metodo responsavel por exibir a listagem dos chamados e a busca de chamado
-    // por ID
+    // Método responsavel por exibir as informações dos chamados
     private static void exibirChamado(Chamado chamado) {
         System.out.println("ID: " + chamado.getId());
         System.out.println("Título: " + chamado.getTitulo());
@@ -132,6 +71,7 @@ public class Main {
         System.out.println("--------------------------------");
     }
 
+    // Método para validar se a entrada via teclado é um número inteiro
     private static int lerInteiro(Scanner scanner, String mensagem) {
         System.out.println(mensagem);
         if (!scanner.hasNextInt()) {
@@ -141,5 +81,95 @@ public class Main {
         int numero = scanner.nextInt();
         scanner.nextLine();
         return numero;
+    }
+
+    // Método responsável por exibir a lista completa de chamados (case 2)
+    private static void listarChamados(GerenciadorChamados gerencia) {
+        System.out.println("Listar chamados");
+
+        ArrayList<Chamado> lista = gerencia.listarChamados();
+
+        if (lista.isEmpty()) {
+            System.out.println("\nNenhum chamado cadastrado!\n");
+        } else {
+            for (Chamado chamado : lista) {
+                exibirChamado(chamado);
+            }
+        }
+    }
+
+    // Método responsável por buscar um chamado especifico pelo seu ID (case 3)
+    private static void buscarChamado(Scanner scanner, GerenciadorChamados gerencia) {
+        try {
+            System.out.println("Buscar chamado por ID");
+            int id = lerInteiro(scanner, "Informe o ID: ");
+            Chamado encontrado = gerencia.buscarChamadoPorId(id);
+            exibirChamado(encontrado);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    // Método responsável por encerrar os chamados (case 5)
+    private static void encerrarChamado(Scanner scanner, GerenciadorChamados gerencia) {
+        System.out.println("ENCERRAMENTO DE CHAMADO");
+        try {
+            int id = lerInteiro(scanner, "Informe o ID: ");
+            gerencia.encerrarChamado(id);
+            System.out.println("\nChamado encerrado com sucesso!\n");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    // Método responsável por solicitar e realizar a alteração de status do
+    // chamado(Case 4).
+    private static void alterarStatus(Scanner scanner, GerenciadorChamados gerencia) {
+        System.out.println("ALTERAÇÃO DE STATUS");
+        try {
+            int id = lerInteiro(scanner, "Informe o ID: ");
+            System.out.println("Informe o novo Status: ");
+            // Deixa em caixa alta(toUpperCase) e Substitui o espaço na string
+            // por"_"(.replace(" ", "_"))
+            String novoStatus = scanner.nextLine().trim().toUpperCase().replace(" ", "_");
+            Status statusConvertido;
+            try {
+                statusConvertido = Status.valueOf(novoStatus);
+            } catch (IllegalArgumentException e) {
+                throw new IllegalArgumentException("\nStatus inválido!\n");
+            }
+            gerencia.alterarStatusChamado(id, statusConvertido);
+            System.out.println("\nAlteração realizada com sucesso!\n");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static void cadastrarChamado(Scanner scanner, GerenciadorChamados gerencia) {
+        try {
+            System.out.println("CADASTRO DE CHAMADO");
+            System.out.print("Titulo: ");
+            String titulo = scanner.nextLine();
+            System.out.print("Solicitante: ");
+            String solicitante = scanner.nextLine();
+            System.out.print("Prioridade (ALTA | MEDIA | BAIXA): ");
+            String prioridade = scanner.nextLine().trim().toUpperCase();//converte todo o texto em caixa alta
+            Prioridade nivel = converterPrioridade(prioridade);//variavel NIVEL recebe a prioridade convertida
+            System.out.print("Descrição: ");
+            String descricao = scanner.nextLine();
+            gerencia.cadastrarChamado(titulo, solicitante, nivel, descricao); // variavel nivel é = prioridade
+            System.out.println("\nChamado Registrado com sucesso!\n");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+    }
+    // Validação da prioridade através da classe enum retornando mensagem de exceção se nao for valida
+    private static Prioridade converterPrioridade(String prioridade) {
+        try {
+            return Prioridade.valueOf(prioridade);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("\nPrioridade inválida!\n");
+        }
     }
 }
