@@ -354,3 +354,74 @@ void deveCriarChamadoComStatusAberto() {
 - JDK compatível com o projeto e com a versão do JUnit utilizada.
 - JUnit Platform Console Standalone 1.14.5.
 - Arquivos de teste
+
+## Roadmap
+
+### v1.0.0 — Sistema funcional em Java
+
+- [x] Planejamento e levantamento de requisitos
+- [x] Modelagem UML
+- [x] Programação orientada a objetos
+- [x] Desenvolvimento do menu interativo
+- [x] Implementação das regras de negócio
+- [x] 35 testes manuais aprovados
+- [x] Publicação da Release v1.0.0
+
+### v1.1.0 — Qualidade de código e testes automatizados
+
+- [x] Refatoração da classe Main
+- [x] Redução de código duplicado
+- [x] Implementação dos Enums
+- [x] Centralização das validações
+- [x] Aprimoramento do tratamento de exceções
+- [x] Implementação do JUnit
+- [x] 30 testes automatizados aprovados
+- [x] Atualização da documentação técnica
+- [x] Atualização dos diagramas UML
+- [x] Publicação da Release v1.1.0
+
+### v1.2.0 — Persistência de dados
+
+- [ ] Modelagem do banco de dados
+- [ ] Criação das tabelas
+- [ ] Integração com MySQL
+- [ ] Conexão utilizando JDBC
+- [ ] Implementação do padrão DAO
+- [ ] Persistência dos chamados
+- [ ] Testes de integração
+
+### v2.0.0 — Backend e API REST
+
+- [ ] Maven
+- [ ] Spring Boot
+- [ ] Desenvolvimento de API REST
+- [ ] Arquitetura em camadas
+- [ ] Testes dos endpoints
+
+### v3.0.0 — Sistema web
+
+- [ ] HTML, CSS e JavaScript
+- [ ] Desenvolvimento do frontend
+- [ ] Integração com o backend
+- [ ] Painel de gerenciamento de chamados
+- [ ] Interface responsiva
+
+### v3.1.0 — Autenticação e permissões
+
+- [ ] Cadastro de usuários
+- [ ] Autenticação
+- [ ] Autorização
+- [ ] Controle de permissões
+
+### v4.0.0 — Refinamento e publicação
+
+- [ ] Revisão da arquitetura
+- [ ] Refatorações complementares
+- [ ] Ampliação dos testes
+- [ ] Cobertura de código
+- [ ] Integração contínua (CI)
+- [ ] Docker
+- [ ] Hospedagem da aplicação
+
+O roadmap poderá sofrer alterações conforme a evolução
+técnica e os requisitos do projeto.
