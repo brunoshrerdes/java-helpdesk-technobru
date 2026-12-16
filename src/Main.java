@@ -4,6 +4,7 @@ import model.Prioridade;
 import service.GerenciadorChamados;
 import java.util.Scanner;
 import model.Status;
+import java.sql.SQLException;
 
 public class Main {
     public static void main(String[] args) {
@@ -85,16 +86,24 @@ public class Main {
 
     // Método responsável por exibir a lista completa de chamados (case 2)
     private static void listarChamados(GerenciadorChamados gerencia) {
+
         System.out.println("Listar chamados");
 
-        ArrayList<Chamado> lista = gerencia.listarChamados();
-
-        if (lista.isEmpty()) {
-            System.out.println("\nNenhum chamado cadastrado!\n");
-        } else {
-            for (Chamado chamado : lista) {
-                exibirChamado(chamado);
+        try {
+            ArrayList<Chamado> lista = gerencia.listarChamados();
+            if (lista.isEmpty()) {
+                System.out.println("\nNenhum chamado cadastrado!\n");
+            } else {
+                for (Chamado chamado : lista) {
+                    exibirChamado(chamado);
+                }
             }
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        } catch (SQLException e) {
+            System.out.println("Erro ao acessar o banco de dados: " + e.getMessage());
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
         }
     }
 
@@ -107,6 +116,10 @@ public class Main {
             exibirChamado(encontrado);
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
+        } catch (SQLException e) {
+            System.out.println("Erro ao acessar o banco de dados: " + e.getMessage());
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
         }
     }
 
@@ -118,6 +131,10 @@ public class Main {
             gerencia.encerrarChamado(id);
             System.out.println("\nChamado encerrado com sucesso!\n");
         } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        } catch (SQLException e) {
+            System.out.println("Erro ao acessar o banco de dados: " + e.getMessage());
+        } catch (IllegalStateException e) {
             System.out.println(e.getMessage());
         }
     }
@@ -142,6 +159,10 @@ public class Main {
             System.out.println("\nAlteração realizada com sucesso!\n");
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
+        } catch (SQLException e) {
+            System.out.println("Erro ao acessar o banco de dados: " + e.getMessage());
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
         }
     }
 
@@ -153,18 +174,23 @@ public class Main {
             System.out.print("Solicitante: ");
             String solicitante = scanner.nextLine();
             System.out.print("Prioridade (ALTA | MEDIA | BAIXA): ");
-            String prioridade = scanner.nextLine().trim().toUpperCase();//converte todo o texto em caixa alta
-            Prioridade nivel = converterPrioridade(prioridade);//variavel NIVEL recebe a prioridade convertida
+            String prioridade = scanner.nextLine().trim().toUpperCase();// converte todo o texto em caixa alta
+            Prioridade nivel = converterPrioridade(prioridade);// variavel NIVEL recebe a prioridade convertida
             System.out.print("Descrição: ");
             String descricao = scanner.nextLine();
             gerencia.cadastrarChamado(titulo, solicitante, nivel, descricao); // variavel nivel é = prioridade
             System.out.println("\nChamado Registrado com sucesso!\n");
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
+        } catch (SQLException e) {
+            System.out.println("Erro ao acessar o banco de dados: " + e.getMessage());
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
         }
-
     }
-    // Validação da prioridade através da classe enum retornando mensagem de exceção se nao for valida
+
+    // Validação da prioridade através da classe enum retornando mensagem de exceção
+    // se nao for valida
     private static Prioridade converterPrioridade(String prioridade) {
         try {
             return Prioridade.valueOf(prioridade);
