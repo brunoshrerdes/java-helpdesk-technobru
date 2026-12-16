@@ -14,12 +14,11 @@ public class ChamadoTest {
     // Método auxiliar para criar um chamado válido
     private Chamado criarChamado() {
         return new Chamado(
-            1,
-            "Problema na impressora",
-            "Bruno",
-            Prioridade.ALTA,
-            "Impressora não funciona"
-        );
+                1,
+                "Problema na impressora",
+                "Bruno",
+                Prioridade.ALTA,
+                "Impressora não funciona");
     }
 
     // TESTES DE CRIAÇÃO
@@ -47,7 +46,7 @@ public class ChamadoTest {
     void deveImpedirIdZero() {
         assertThrows(IllegalArgumentException.class, () -> {
             new Chamado(0, "Teste", "Bruno",
-                Prioridade.ALTA, "Descrição");
+                    Prioridade.ALTA, "Descrição");
         });
     }
 
@@ -55,7 +54,7 @@ public class ChamadoTest {
     void deveImpedirIdNegativo() {
         assertThrows(IllegalArgumentException.class, () -> {
             new Chamado(-1, "Teste", "Bruno",
-                Prioridade.ALTA, "Descrição");
+                    Prioridade.ALTA, "Descrição");
         });
     }
 
@@ -63,7 +62,7 @@ public class ChamadoTest {
     void deveImpedirTituloVazio() {
         assertThrows(IllegalArgumentException.class, () -> {
             new Chamado(1, "", "Bruno",
-                Prioridade.ALTA, "Descrição");
+                    Prioridade.ALTA, "Descrição");
         });
     }
 
@@ -71,7 +70,7 @@ public class ChamadoTest {
     void deveImpedirTituloNulo() {
         assertThrows(IllegalArgumentException.class, () -> {
             new Chamado(1, null, "Bruno",
-                Prioridade.ALTA, "Descrição");
+                    Prioridade.ALTA, "Descrição");
         });
     }
 
@@ -79,7 +78,7 @@ public class ChamadoTest {
     void deveImpedirSolicitanteVazio() {
         assertThrows(IllegalArgumentException.class, () -> {
             new Chamado(1, "Teste", "",
-                Prioridade.ALTA, "Descrição");
+                    Prioridade.ALTA, "Descrição");
         });
     }
 
@@ -87,7 +86,7 @@ public class ChamadoTest {
     void deveImpedirSolicitanteNulo() {
         assertThrows(IllegalArgumentException.class, () -> {
             new Chamado(1, "Teste", null,
-                Prioridade.ALTA, "Descrição");
+                    Prioridade.ALTA, "Descrição");
         });
     }
 
@@ -95,7 +94,7 @@ public class ChamadoTest {
     void deveImpedirPrioridadeNula() {
         assertThrows(IllegalArgumentException.class, () -> {
             new Chamado(1, "Teste", "Bruno",
-                null, "Descrição");
+                    null, "Descrição");
         });
     }
 
@@ -103,7 +102,7 @@ public class ChamadoTest {
     void deveImpedirDescricaoVazia() {
         assertThrows(IllegalArgumentException.class, () -> {
             new Chamado(1, "Teste", "Bruno",
-                Prioridade.ALTA, "");
+                    Prioridade.ALTA, "");
         });
     }
 
@@ -111,7 +110,7 @@ public class ChamadoTest {
     void deveImpedirDescricaoNula() {
         assertThrows(IllegalArgumentException.class, () -> {
             new Chamado(1, "Teste", "Bruno",
-                Prioridade.ALTA, null);
+                    Prioridade.ALTA, null);
         });
     }
 
@@ -213,5 +212,103 @@ public class ChamadoTest {
         });
 
         assertEquals(Status.ABERTO, chamado.getStatus());
+    }
+
+    @Test
+    void deveCriarChamadoSemIdDefinitivo() {
+
+        Chamado chamado = new Chamado(
+                "Computador lento",
+                "Bruno",
+                Prioridade.MEDIA,
+                "Sistema apresenta lentidão");
+
+        assertEquals(0, chamado.getId());
+    }
+
+    @Test
+    void deveCriarChamadoSemIdComStatusAberto() {
+
+        Chamado chamado = new Chamado(
+                "Computador lento",
+                "Bruno",
+                Prioridade.MEDIA,
+                "Sistema apresenta lentidão");
+
+        assertEquals(Status.ABERTO, chamado.getStatus());
+    }
+
+    @Test
+    void deveImpedirTituloVazioEmChamadoSemId() {
+
+        assertThrows(IllegalArgumentException.class, () -> {
+
+            new Chamado(
+                    "",
+                    "Bruno",
+                    Prioridade.MEDIA,
+                    "Sistema apresenta lentidão");
+        });
+    }
+
+    @Test
+    void devePreservarIdDoChamadoRecuperado() {
+
+        Chamado chamado = new Chamado(
+                10,
+                "Computador lento",
+                "Bruno",
+                Prioridade.MEDIA,
+                "Sistema apresenta lentidão",
+                Status.EM_ATENDIMENTO);
+
+        assertEquals(10, chamado.getId());
+    }
+
+    @Test
+    void devePreservarStatusEmAtendimento() {
+
+        Chamado chamado = new Chamado(
+                10,
+                "Computador lento",
+                "Bruno",
+                Prioridade.MEDIA,
+                "Sistema apresenta lentidão",
+                Status.EM_ATENDIMENTO);
+
+        assertEquals(
+                Status.EM_ATENDIMENTO,
+                chamado.getStatus());
+    }
+
+    @Test
+    void devePreservarStatusEncerrado() {
+
+        Chamado chamado = new Chamado(
+                10,
+                "Computador lento",
+                "Bruno",
+                Prioridade.MEDIA,
+                "Sistema apresenta lentidão",
+                Status.ENCERRADO);
+
+        assertEquals(
+                Status.ENCERRADO,
+                chamado.getStatus());
+    }
+
+    @Test
+    void deveImpedirStatusNuloNaReconstrucao() {
+
+        assertThrows(IllegalArgumentException.class, () -> {
+
+            new Chamado(
+                    10,
+                    "Computador lento",
+                    "Bruno",
+                    Prioridade.MEDIA,
+                    "Sistema apresenta lentidão",
+                    null);
+        });
     }
 }

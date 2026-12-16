@@ -1,40 +1,57 @@
 package service;
+
+import dao.ChamadoDAO;
 import model.Prioridade;
-import java.util.ArrayList;
 import model.Chamado;
 import model.Status;
+import java.util.ArrayList;
+import java.sql.SQLException;
+
 public class GerenciadorChamados {
-    private ArrayList<Chamado> chamados = new ArrayList<>();
-    private int proximoId = 1;
 
-    public void cadastrarChamado(String titulo, String solicitante, Prioridade prioridade, String descricao) {
-        Chamado chamado = new Chamado(proximoId, titulo, solicitante, prioridade, descricao);
-        chamados.add(chamado);
-        proximoId++;
+    private final ChamadoDAO dao;
+
+    public void cadastrarChamado(String titulo, String solicitante, Prioridade prioridade, String descricao)
+            throws SQLException {
+
+        // Validar os dados antes de enviar ao banco
+        Chamado chamado = new Chamado(titulo, solicitante, prioridade, descricao);
+
+        dao.cadastrarChamado(chamado.getTitulo(), chamado.getSolicitante(), chamado.getPrioridade(),
+                chamado.getDescricao());
     }
 
-    public ArrayList<Chamado> listarChamados() {
-        return new ArrayList<>(chamados);
+    // Construtor utilizado pela aplicação
+    public GerenciadorChamados() {
+        this(new ChamadoDAO());
     }
 
-    public Chamado buscarChamadoPorId(int id) {
-        for (Chamado chamado : chamados) {
-            if (id == chamado.getId()) {
-                return chamado;
-            }
+    // Construtor com injeção de dependência
+    public GerenciadorChamados(ChamadoDAO dao) {
+        if (dao == null) {
+            throw new IllegalArgumentException("DAO inválido!");
         }
-        throw new IllegalArgumentException("\nChamado não encontrado!\n");
+        this.dao = dao;
     }
 
-    public void alterarStatusChamado(int id, Status novoStatus) {
-        // Buscar o chamado pelo ID
+    public ArrayList<Chamado> listarChamados() throws SQLException {
+        return dao.listarChamados();
+    }
+
+    public Chamado buscarChamadoPorId(int id) throws SQLException {
+        return dao.buscarChamadoPorId(id);
+    }
+
+    public void alterarStatusChamado(int id, Status novoStatus) throws SQLException {
+        // Buscar o chamado no banco
         Chamado encontrado = buscarChamadoPorId(id);
-        // Alterar o status do chamado encontrado
+        // Validar a transição de status
         encontrado.alterarStatus(novoStatus);
+        // Persistir o novo status
+        dao.alterarStatus(encontrado.getId(), encontrado.getStatus());
     }
 
-    public void encerrarChamado(int id) {
-        Chamado chamado = buscarChamadoPorId(id);
-        chamado.encerrarChamado();
+    public void encerrarChamado(int id) throws SQLException {
+        alterarStatusChamado(id, Status.ENCERRADO);
     }
 }

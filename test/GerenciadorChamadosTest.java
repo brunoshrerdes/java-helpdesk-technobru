@@ -2,15 +2,15 @@ package test;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import model.Chamado;
 import model.Prioridade;
 import model.Status;
 import service.GerenciadorChamados;
+import java.sql.SQLException;
+import java.util.ArrayList;
 
 public class GerenciadorChamadosTest {
 
@@ -19,23 +19,19 @@ public class GerenciadorChamadosTest {
     // Executado antes de cada teste
     @BeforeEach
     void prepararTeste() {
-        gerencia = new GerenciadorChamados();
+        gerencia = new GerenciadorChamados(
+                new ChamadoDAOFake());
     }
 
     // Método auxiliar para cadastrar um chamado válido
-    private void cadastrarChamadoValido() {
-        gerencia.cadastrarChamado(
-            "Problema na impressora",
-            "Bruno",
-            Prioridade.ALTA,
-            "Impressora não funciona"
-        );
+    private void cadastrarChamadoValido() throws SQLException {
+        gerencia.cadastrarChamado("Problema na impressora", "Bruno", Prioridade.ALTA, "Impressora não funciona");
     }
 
     // TESTES DE CADASTRO
 
     @Test
-    void deveCadastrarChamado() {
+    void deveCadastrarChamado() throws SQLException {
         cadastrarChamadoValido();
 
         assertEquals(1, gerencia.listarChamados().size());
@@ -49,43 +45,57 @@ public class GerenciadorChamadosTest {
     }
 
     @Test
-    void deveGerarIdsSequenciais() {
+    void deveGerarIdsUnicos() throws SQLException {
+
         cadastrarChamadoValido();
         cadastrarChamadoValido();
         cadastrarChamadoValido();
 
-        assertEquals(1, gerencia.listarChamados().get(0).getId());
-        assertEquals(2, gerencia.listarChamados().get(1).getId());
-        assertEquals(3, gerencia.listarChamados().get(2).getId());
+        ArrayList<Chamado> lista = gerencia.listarChamados();
+
+        assertEquals(3, lista.size());
+
+        assertTrue(lista.get(0).getId() > 0);
+        assertTrue(lista.get(1).getId() > 0);
+        assertTrue(lista.get(2).getId() > 0);
+
+        assertTrue(lista.get(0).getId() != lista.get(1).getId());
+        assertTrue(lista.get(0).getId() != lista.get(2).getId());
+        assertTrue(lista.get(1).getId() != lista.get(2).getId());
     }
 
     @Test
-    void devePreservarIdAposCadastroInvalido() {
+    void deveImpedirPersistenciaDeCadastroInvalido()
+            throws SQLException {
+
         assertThrows(IllegalArgumentException.class, () -> {
+
             gerencia.cadastrarChamado(
-                "",
-                "Bruno",
-                Prioridade.ALTA,
-                "Descrição"
-            );
+                    "",
+                    "Bruno",
+                    Prioridade.ALTA,
+                    "Descrição");
         });
 
         assertTrue(gerencia.listarChamados().isEmpty());
 
         cadastrarChamadoValido();
 
-        assertEquals(1, gerencia.listarChamados().get(0).getId());
+        assertEquals(1, gerencia.listarChamados().size());
+
+        assertTrue(
+                gerencia.listarChamados().get(0).getId() > 0);
     }
 
     // TESTES DE BUSCA E LISTAGEM
 
     @Test
-    void deveRetornarListaVazia() {
+    void deveRetornarListaVazia() throws SQLException {
         assertTrue(gerencia.listarChamados().isEmpty());
     }
 
     @Test
-    void deveBuscarChamadoPorId() {
+    void deveBuscarChamadoPorId() throws SQLException {
         cadastrarChamadoValido();
 
         Chamado chamado = gerencia.buscarChamadoPorId(1);
@@ -102,7 +112,7 @@ public class GerenciadorChamadosTest {
     }
 
     @Test
-    void deveProtegerListaInterna() {
+    void deveProtegerListaInterna() throws SQLException {
         cadastrarChamadoValido();
 
         gerencia.listarChamados().clear();
@@ -113,52 +123,45 @@ public class GerenciadorChamadosTest {
     // TESTES DE ALTERAÇÃO E ENCERRAMENTO
 
     @Test
-    void deveAlterarStatusDoChamado() {
+    void deveAlterarStatusDoChamado() throws SQLException {
         cadastrarChamadoValido();
 
         gerencia.alterarStatusChamado(
-            1, Status.EM_ATENDIMENTO
-        );
+                1, Status.EM_ATENDIMENTO);
 
         assertEquals(
-            Status.EM_ATENDIMENTO,
-            gerencia.buscarChamadoPorId(1).getStatus()
-        );
+                Status.EM_ATENDIMENTO,
+                gerencia.buscarChamadoPorId(1).getStatus());
     }
 
     @Test
-    void deveImpedirTransicaoInvalida() {
+    void deveImpedirTransicaoInvalida() throws SQLException {
         cadastrarChamadoValido();
 
         assertThrows(IllegalArgumentException.class, () -> {
             gerencia.alterarStatusChamado(
-                1, Status.RESOLVIDO
-            );
+                    1, Status.RESOLVIDO);
         });
 
         assertEquals(
-            Status.ABERTO,
-            gerencia.buscarChamadoPorId(1).getStatus()
-        );
+                Status.ABERTO,
+                gerencia.buscarChamadoPorId(1).getStatus());
     }
 
     @Test
-    void deveEncerrarChamadoResolvido() {
+    void deveEncerrarChamadoResolvido() throws SQLException {
         cadastrarChamadoValido();
 
         gerencia.alterarStatusChamado(
-            1, Status.EM_ATENDIMENTO
-        );
+                1, Status.EM_ATENDIMENTO);
 
         gerencia.alterarStatusChamado(
-            1, Status.RESOLVIDO
-        );
+                1, Status.RESOLVIDO);
 
         gerencia.encerrarChamado(1);
 
         assertEquals(
-            Status.ENCERRADO,
-            gerencia.buscarChamadoPorId(1).getStatus()
-        );
+                Status.ENCERRADO,
+                gerencia.buscarChamadoPorId(1).getStatus());
     }
 }

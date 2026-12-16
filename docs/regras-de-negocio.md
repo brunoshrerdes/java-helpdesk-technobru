@@ -1,48 +1,58 @@
 # Regras de Negócio
 
-**Projeto:** TechnoBru Help Desk
+**Projeto:** TechnoBru Help Desk  
+**Versão:** 1.2.0 (em desenvolvimento)  
+**Autor:** Bruno S. Shrerdes  
+**Última atualização:** 16/12/2026
 
-**Versão:** 1.1.0
+## Regras implementadas
 
-**Autor:** Bruno S. Shrerdes
-
-**Última atualização:** 13/12/2026
-
-## 1. Objetivo
-
-Documentar as regras de negócio do TechnoBru Help Desk, estabelecendo os comportamentos, as validações e as restrições que deverão ser respeitados durante o gerenciamento dos chamados técnicos.
-
-## 2. Regras de negócio implementadas
-
-| Código | Descrição |
+| Código | Regra |
 |---|---|
-| RN01 | Cada chamado deverá possuir um identificador único dentro da execução do sistema. |
-| RN02 | Todo novo chamado deverá iniciar com o status ABERTO. |
-| RN03 | Todo chamado deverá possuir título e descrição. |
-| RN04 | Todo chamado deverá possuir um solicitante. |
-| RN05 | Todo chamado deverá possuir uma prioridade válida. |
-| RN06 | Não será permitido encerrar um chamado já encerrado. |
-| RN10 | Chamados encerrados não poderão ser reabertos. |
-| RN11 | Caso um problema volte a ocorrer após o encerramento, deverá ser registrado um novo chamado. |
-| RN15 | As alterações de status deverão respeitar o ciclo de vida definido. |
+| RN01 | Cada chamado persistido possui um identificador único. |
+| RN02 | Todo novo chamado inicia com status ABERTO. |
+| RN03 | Título e descrição são obrigatórios. |
+| RN04 | O solicitante é obrigatório. |
+| RN05 | A prioridade deve ser válida. |
+| RN06 | Um chamado já encerrado não pode ser encerrado novamente. |
+| RN10 | Chamados encerrados não podem ser reabertos. |
+| RN11 | A recorrência de um problema após o encerramento exige um novo chamado. |
+| RN15 | As transições de status devem seguir o ciclo de vida definido. Transições inválidas preservam o estado anterior. |
 | RN16 | As prioridades permitidas são ALTA, MEDIA e BAIXA. |
-| RN17 | Tentativas de cadastro inválido não deverão consumir identificadores. |
-| RN18 | Os identificadores deverão ser números inteiros positivos e gerados sequencialmente pelo gerenciador de chamados. |
-| RN19 | Somente chamados com status RESOLVIDO poderão ser encerrados. |
-| RN20 | Os campos obrigatórios de texto não poderão ser nulos, vazios ou compostos exclusivamente por espaços em branco. |
-| RN21 | A prioridade e o status de um chamado não poderão assumir valores nulos. |
-| RN22 | Operações de consulta, alteração de status e encerramento deverão ser realizadas sobre chamados existentes. |
+| RN17 | Cadastros rejeitados pelas validações da aplicação não devem ser persistidos. |
+| RN18 | Os IDs persistidos são inteiros positivos gerados pelo MySQL (AUTO_INCREMENT), sem garantia de sequência contínua. |
+| RN19 | Somente chamados RESOLVIDOS podem ser encerrados. |
+| RN20 | Campos de texto obrigatórios não podem ser nulos, vazios ou compostos apenas por espaços. |
+| RN21 | Prioridade e status não podem ser nulos. |
+| RN22 | Consultas por ID, alterações de status e encerramentos exigem chamados existentes. |
+| RN23 | O título pode conter até 150 caracteres Unicode, o solicitante até 100 e a descrição até 65.535 bytes em UTF-8. |
 
-## 3. Classificação de prioridades
-
-As prioridades são representadas pelo Enum Prioridade.
+## Prioridades
 
 | Prioridade | Descrição |
 |---|---|
-| ALTA | Chamados relacionados a problemas críticos ou com impacto significativo nas atividades. |
-| MEDIA | Chamados relacionados a problemas que afetam parcialmente as atividades. |
-| BAIXA | Chamados relacionados a solicitações ou problemas de menor impacto operacional. |
+| ALTA | Problemas críticos ou de impacto significativo. |
+| MEDIA | Problemas que afetam parcialmente as atividades. |
+| BAIXA | Solicitações ou problemas de menor impacto. |
 
-A prioridade é informada durante o cadastro do chamado.
+A prioridade é definida no cadastro. Não há ordenação automática por prioridade nesta versão.
 
-A versão atual não realiza ordenação automática dos atend
+## Ciclo de vida
+
+```mermaid
+flowchart LR
+    A[ABERTO] --> B[EM_ATENDIMENTO] --> C[RESOLVIDO] --> D[ENCERRADO]
+```
+
+Não é permitido pular etapas, retornar a estados anteriores ou reabrir chamados encerrados.
+
+## Regras planejadas
+
+- O solicitante poderá consultar apenas seus próprios chamados e encerrá-los após a resolução.
+- Técnicos e administradores poderão alterar o status dos chamados e encerrá-los após a resolução.
+- Técnicos poderão cadastrar apenas usuários do perfil solicitante.
+- Administradores poderão gerenciar usuários e permissões.
+
+Essas regras de acesso dependem da implementação futura de autenticação e autorização.
+
+> As validações de tamanho da RN23 foram implementadas, mas ainda aguardam a execução final dos testes. Os identificadores das regras planejadas não foram atribuídos nesta revisão para evitar conflitos com códigos anteriores não disponíveis no trecho original.
