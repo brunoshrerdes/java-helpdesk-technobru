@@ -29,3 +29,6 @@ Thumbs.db
 
 # Arquivos compilados dos testes
 /test-bin/
+
+# Arquivos gerados pelo Maven
+/target/
