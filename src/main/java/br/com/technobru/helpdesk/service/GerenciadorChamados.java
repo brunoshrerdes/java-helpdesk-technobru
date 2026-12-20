@@ -1,12 +1,16 @@
-package service;
+package br.com.technobru.helpdesk.service;
 
-import dao.ChamadoDAO;
-import model.Prioridade;
-import model.Chamado;
-import model.Status;
+import br.com.technobru.helpdesk.model.Chamado;
+import br.com.technobru.helpdesk.model.Prioridade;
+import br.com.technobru.helpdesk.model.Status;
 import java.util.ArrayList;
+import br.com.technobru.helpdesk.dao.ChamadoDAO;
 import java.sql.SQLException;
+import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired;
+import br.com.technobru.helpdesk.exception.DadosChamadoInvalidosException;
 
+@Service
 public class GerenciadorChamados {
 
     private final ChamadoDAO dao;
@@ -14,9 +18,14 @@ public class GerenciadorChamados {
     public void cadastrarChamado(String titulo, String solicitante, Prioridade prioridade, String descricao)
             throws SQLException {
 
-        // Validar os dados antes de enviar ao banco
-        Chamado chamado = new Chamado(titulo, solicitante, prioridade, descricao);
+        Chamado chamado;
 
+        // Validar os dados antes de enviar ao banco
+        try {
+            chamado = new Chamado(titulo, solicitante, prioridade, descricao);
+        } catch (IllegalArgumentException e) {
+            throw new DadosChamadoInvalidosException(e.getMessage());
+        }
         dao.cadastrarChamado(chamado.getTitulo(), chamado.getSolicitante(), chamado.getPrioridade(),
                 chamado.getDescricao());
     }
@@ -26,7 +35,7 @@ public class GerenciadorChamados {
         this(new ChamadoDAO());
     }
 
-    // Construtor com injeção de dependência
+    @Autowired // Construtor com injeção de dependência
     public GerenciadorChamados(ChamadoDAO dao) {
         if (dao == null) {
             throw new IllegalArgumentException("DAO inválido!");
@@ -39,15 +48,22 @@ public class GerenciadorChamados {
     }
 
     public Chamado buscarChamadoPorId(int id) throws SQLException {
+
+        if (id <= 0) {
+            throw new DadosChamadoInvalidosException("ID inválido!");
+        }
+
         return dao.buscarChamadoPorId(id);
     }
 
-    public void alterarStatusChamado(int id, Status novoStatus) throws SQLException {
-        // Buscar o chamado no banco
+    public void alterarStatusChamado(int id, Status novoStatus)
+            throws SQLException {
+
+        if (novoStatus == null) {
+            throw new DadosChamadoInvalidosException("Status inválido!");
+        }
         Chamado encontrado = buscarChamadoPorId(id);
-        // Validar a transição de status
         encontrado.alterarStatus(novoStatus);
-        // Persistir o novo status
         dao.alterarStatus(encontrado.getId(), encontrado.getStatus());
     }
 

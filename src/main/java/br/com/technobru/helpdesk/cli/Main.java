@@ -1,9 +1,10 @@
+package br.com.technobru.helpdesk.cli;
 import java.util.ArrayList;
-import model.Chamado;
-import model.Prioridade;
-import service.GerenciadorChamados;
+import br.com.technobru.helpdesk.model.Chamado;
+import br.com.technobru.helpdesk.model.Prioridade;
 import java.util.Scanner;
-import model.Status;
+import br.com.technobru.helpdesk.service.GerenciadorChamados;
+import br.com.technobru.helpdesk.model.Status;
 import java.sql.SQLException;
 
 public class Main {

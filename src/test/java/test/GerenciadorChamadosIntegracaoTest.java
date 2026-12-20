@@ -1,10 +1,10 @@
 package test;
-
 import org.junit.jupiter.api.Test;
+import br.com.technobru.helpdesk.config.ConexaoBanco;
+import br.com.technobru.helpdesk.service.GerenciadorChamados;
 import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import config.ConexaoBanco;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.PreparedStatement;
@@ -12,10 +12,13 @@ import java.sql.ResultSet;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.AfterEach;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import model.Chamado;
-import model.Prioridade;
-import model.Status;
-import service.GerenciadorChamados;
+import br.com.technobru.helpdesk.model.Chamado;
+import br.com.technobru.helpdesk.model.Prioridade;
+import br.com.technobru.helpdesk.model.Status;
+import br.com.technobru.helpdesk.exception.ChamadoNaoEncontradoException;
+import br.com.technobru.helpdesk.exception.DadosChamadoInvalidosException;
+import br.com.technobru.helpdesk.exception.TransicaoStatusInvalidaException;
+
 import java.util.ArrayList;
 
 public class GerenciadorChamadosIntegracaoTest {
@@ -38,7 +41,7 @@ public class GerenciadorChamadosIntegracaoTest {
 
         assertTrue(gerencia.listarChamados().isEmpty());
 
-        assertThrows(IllegalArgumentException.class, () -> {
+        assertThrows(ChamadoNaoEncontradoException.class, () -> {
 
             gerencia.buscarChamadoPorId(999);
 
@@ -56,16 +59,14 @@ public class GerenciadorChamadosIntegracaoTest {
 
         Chamado atualizado = gerencia.buscarChamadoPorId(id);
 
-        assertEquals(
-                Status.EM_ATENDIMENTO,
-                atualizado.getStatus());
+        assertEquals(Status.EM_ATENDIMENTO, atualizado.getStatus());
     }
 
     @Test
     void deveImpedirPersistenciaDeCadastroInvalido()
             throws SQLException {
 
-        assertThrows(IllegalArgumentException.class, () -> {
+        assertThrows(DadosChamadoInvalidosException.class, () -> {
 
             gerencia.cadastrarChamado(
                     "",
@@ -84,7 +85,7 @@ public class GerenciadorChamadosIntegracaoTest {
 
         int id = cadastrarChamadoValido();
 
-        assertThrows(IllegalArgumentException.class, () -> {
+        assertThrows(TransicaoStatusInvalidaException.class, () -> {
 
             gerencia.alterarStatusChamado(
                     id, Status.RESOLVIDO);

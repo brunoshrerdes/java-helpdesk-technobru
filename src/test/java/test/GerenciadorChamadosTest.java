@@ -1,14 +1,17 @@
 package test;
 
 import org.junit.jupiter.api.Test;
+
+import br.com.technobru.helpdesk.service.GerenciadorChamados;
+
 import org.junit.jupiter.api.BeforeEach;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import model.Chamado;
-import model.Prioridade;
-import model.Status;
-import service.GerenciadorChamados;
+import br.com.technobru.helpdesk.model.Chamado;
+import br.com.technobru.helpdesk.model.Prioridade;
+import br.com.technobru.helpdesk.model.Status;
+
 import java.sql.SQLException;
 import java.util.ArrayList;
 

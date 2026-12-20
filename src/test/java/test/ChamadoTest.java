@@ -5,9 +5,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import model.Chamado;
-import model.Prioridade;
-import model.Status;
+import br.com.technobru.helpdesk.model.Chamado;
+import br.com.technobru.helpdesk.model.Prioridade;
+import br.com.technobru.helpdesk.model.Status;
 
 public class ChamadoTest {
 

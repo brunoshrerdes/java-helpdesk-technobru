@@ -1,6 +1,8 @@
-package model;
+package br.com.technobru.helpdesk.model;
 
 import java.nio.charset.StandardCharsets;
+
+import br.com.technobru.helpdesk.exception.TransicaoStatusInvalidaException;
 
 public class Chamado {
     // Atributos da Classe
@@ -99,7 +101,7 @@ public class Chamado {
             this.status = novoStatus;
         } else {
             // Se o novo status nao for valido, lança a mensagem de exceção
-            throw new IllegalArgumentException("\nTransição de status inválida!\n");
+            throw new TransicaoStatusInvalidaException("\nTransição de status inválida!\n");
         }
     }
 

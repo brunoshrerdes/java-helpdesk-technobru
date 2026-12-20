@@ -1,11 +1,12 @@
 package test;
 
-import dao.ChamadoDAO;
-import model.Chamado;
-import model.Prioridade;
-import model.Status;
+import br.com.technobru.helpdesk.model.Chamado;
+import br.com.technobru.helpdesk.model.Prioridade;
+import br.com.technobru.helpdesk.model.Status;
 
 import java.util.ArrayList;
+
+import br.com.technobru.helpdesk.dao.ChamadoDAO;
 
 public class ChamadoDAOFake extends ChamadoDAO {
 

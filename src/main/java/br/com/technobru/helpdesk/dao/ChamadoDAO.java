@@ -1,14 +1,17 @@
-package dao;
-import config.ConexaoBanco;
-import model.Prioridade;
+package br.com.technobru.helpdesk.dao;
+import br.com.technobru.helpdesk.model.Chamado;
+import br.com.technobru.helpdesk.model.Prioridade;
+import br.com.technobru.helpdesk.model.Status;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import model.Chamado;
-import model.Status;
 import java.sql.ResultSet;
 import java.util.ArrayList;
+import br.com.technobru.helpdesk.config.ConexaoBanco;
+import org.springframework.stereotype.Repository;
+import br.com.technobru.helpdesk.exception.ChamadoNaoEncontradoException;
 
+@Repository
 public class ChamadoDAO {
     public void cadastrarChamado(
             String titulo,
@@ -69,7 +72,7 @@ public class ChamadoDAO {
                 }
             }
         }
-        throw new IllegalArgumentException("Chamado não encontrado!");
+        throw new ChamadoNaoEncontradoException("Chamado não encontrado!");
     }
 
     public void alterarStatus(int id, Status novoStatus) throws SQLException {
