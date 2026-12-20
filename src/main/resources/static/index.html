@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechnoBru Help Desk</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/app.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Techno<span>Bru</span>
+            <small>Help Desk</small>
+        </div>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#chamados">Chamados</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            TechnoBru Help Desk
+            <small>Versão 2.0</small>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Gerenciamento de chamados técnicos</p>
+            </div>
+
+            <button id="theme-toggle" type="button">
+                Tema escuro
+            </button>
+        </header>
+
+        <section id="dashboard" class="cards">
+
+            <article class="card">
+                <p>Total de chamados</p>
+                <h2 id="total">-</h2>
+            </article>
+
+            <article class="card aberto">
+                <p>Abertos</p>
+                <h2 id="abertos">-</h2>
+            </article>
+
+            <article class="card atendimento">
+                <p>Em atendimento</p>
+                <h2 id="atendimento">-</h2>
+            </article>
+
+            <article class="card resolvido">
+                <p>Resolvidos</p>
+                <h2 id="resolvidos">-</h2>
+            </article>
+
+            <article class="card encerrado">
+                <p>Encerrados</p>
+                <h2 id="encerrados">-</h2>
+            </article>
+
+        </section>
+
+        <section id="chamados" class="panel">
+
+            <div class="panel-actions">
+
+                <button id="atualizar" type="button">
+                    Atualizar
+                </button>
+
+                <button id="novo-chamado" type="button">
+                    + Novo chamado
+                </button>
+
+            </div>
+
+            <p id="mensagem" role="status"></p>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Título</th>
+                            <th>Solicitante</th>
+                            <th>Prioridade</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-chamados"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <dialog id="modal-chamado">
+
+        <form id="form-chamado">
+
+            <div class="modal-header">
+                <h2>Novo chamado</h2>
+                <p>Informe os dados da solicitação técnica.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="titulo">Título</label>
+
+                <input type="text" id="titulo" maxlength="150" required>
+            </div>
+
+            <div class="form-group">
+                <label for="solicitante">Solicitante</label>
+
+                <input type="text" id="solicitante" maxlength="100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="prioridade">Prioridade</label>
+
+                <select id="prioridade" required>
+                    <option value="">Selecione</option>
+                    <option value="BAIXA">Baixa</option>
+                    <option value="MEDIA">Média</option>
+                    <option value="ALTA">Alta</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="descricao">Descrição</label>
+
+                <textarea id="descricao" rows="5" required></textarea>
+            </div>
+
+            <p id="mensagem-formulario" role="status"></p>
+
+            <div class="modal-actions">
+
+                <button type="button" id="cancelar-chamado" class="button-secondary">
+                    Cancelar
+                </button>
+
+                <button type="submit" id="salvar-chamado">
+                    Cadastrar chamado
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+</body>
+
+</html>
