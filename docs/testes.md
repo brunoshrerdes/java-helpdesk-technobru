@@ -1,65 +1,110 @@
 # Documentação de Testes
 
 **Projeto:** TechnoBru Help Desk  
-**Versão:** 1.2.0  
+**Versão:** 2.0.0-SNAPSHOT  
 **Autor:** Bruno S. Shrerdes  
-**Última atualização:** 16/12/2026
+**Última atualização:** 21/12/2026
 
 ## 1. Estratégia de testes
 
-O projeto utiliza JUnit para validar as regras de negócio, as operações de gerenciamento e a persistência de chamados no MySQL.
+O projeto utiliza testes automatizados para validar
+as regras de negócio, a camada de serviço,
+a API REST e a persistência de chamados no MySQL.
 
 | Classe | Tipo | Responsabilidade |
 |---|---|---|
-| ChamadoTest | Unitário | Validação de atributos, criação e reconstrução de chamados, prioridades e transições de status. |
-| GerenciadorChamadosTest | Unitário | Cadastro, busca, listagem, alteração e encerramento, utilizando ChamadoDAOFake. |
-| GerenciadorChamadosIntegracaoTest | Integração | Validação das operações com o MySQL real por meio de JDBC. |
+| ChamadoTest | Unitário | Validação de atributos, criação de chamados e transições de status. |
+| GerenciadorChamadosTest | Unitário | Validação das operações de gerenciamento. |
+| ChamadoControllerTest | API REST | Validação dos endpoints, respostas JSON e códigos HTTP. |
+| GerenciadorChamadosIntegracaoTest | Integração | Validação da persistência com MySQL real. |
 
-O ChamadoDAOFake simula a persistência em memória, permitindo executar os testes unitários sem conexão com o banco de dados.
+O ChamadoDAOFake simula a persistência em memória,
+permitindo executar os testes unitários sem conexão
+com o banco de dados.
 
-## 2. Resultados registrados
+## 2. Tecnologias utilizadas
 
-| Versão | Tipo | Executados | Aprovados | Falhas |
-|---|---|---:|---:|---:|
-| 1.0.0 | Manuais | 35 | 35 | 0 |
-| 1.1.0 | Unitários | 30 | 30 | 0 |
-| 1.2.0 | Unitários | 37 | 37 | 0 |
-| 1.2.0 | Integração | 10 | 10 | 0 |
+| Tecnologia | Finalidade |
+|---|---|
+| JUnit | Criação e execução de testes automatizados. |
+| Mockito | Simulação de dependências. |
+| MockMvc | Testes de requisições HTTP da API REST. |
+| Maven Surefire | Execução dos testes unitários e da API. |
+| Maven Failsafe | Execução e verificação dos testes de integração. |
+| MySQL | Ambiente real de persistência para testes de integração. |
 
-A execução final dos testes de regressão foi realizada em
-16/12/2026, após as alterações na classe Chamado.
+## 3. Resultados históricos
 
-Os 47 testes automatizados foram aprovados, sendo 27 do modelo, 10 do serviço e 10 de integração com MySQL, sem falhas, 
-interrupções ou testes ignorados.
+| Versão | Categoria | Aprovados | Falhas |
+|---|---|---:|---:|
+| 1.0.0 | Testes manuais | 35/35 | 0 |
+| 1.1.0 | Testes unitários | 30/30 | 0 |
+| 1.2.0 | Testes unitários | 37/37 | 0 |
+| 1.2.0 | Testes de integração | 10/10 | 0 |
+| 2.0.0-SNAPSHOT | Suíte automatizada completa | 58/58 | 0 |
 
-**Taxa de aprovação:** 100% dos cenários executados.
+## 4. Suíte automatizada atual
 
-## 3. Pré-requisitos
+| Classe | Quantidade |
+|---|---:|
+| ChamadoTest | 27 |
+| GerenciadorChamadosTest | 10 |
+| ChamadoControllerTest | 11 |
+| GerenciadorChamadosIntegracaoTest | 10 |
+| **Total** | **58** |
 
-- JDK compatível com o projeto e as bibliotecas.
-- JUnit Platform Console Standalone 1.14.5 na pasta `lib/`.
-- MySQL Server em execução para os testes de integração e arquivo JAR do MySQL Connector/J na pasta `lib/`.
+Em 19/12/2026, a suíte completa de 58 testes
+foi aprovada sem falhas.
 
-As bibliotecas externas e os arquivos compilados não são versionados. As dependências podem ser obtidas no [Maven Central](https://central.sonatype.com/).
+Em 20/12/2026, após a implementação do DTO de resposta,
+os 48 testes executados pelo Surefire foram novamente
+aprovados sem falhas, erros ou testes ignorados.
 
-## 4. Executar testes unitários
+Os 10 testes de integração não foram reexecutados
+nessa última rodada.
+
+## 5. Pré-requisitos
+
+- JDK 21 ou versão compatível.
+- Apache Maven.
+- MySQL Server para os testes de integração.
+
+As dependências são gerenciadas pelo Maven.
+Não é necessário baixar manualmente os arquivos JAR.
+
+## 6. Executar testes unitários e da API
 
 No PowerShell, a partir da raiz do projeto:
 
 ```powershell
-javac -encoding UTF-8 -cp "lib/*" -d test-bin -sourcepath src test/ChamadoTest.java test/ChamadoDAOFake.java test/GerenciadorChamadosTest.java
-java -cp "test-bin;lib/*" org.junit.platform.console.ConsoleLauncher execute --select-class test.ChamadoTest --select-class test.GerenciadorChamadosTest
+mvn clean test
 ```
 
-## 5. Executar testes de integração
+O comando executa 48 testes, sem incluir os testes
+de integração com o MySQL.
 
-Preparar no MySQL o banco exclusivo `technobru_helpdesk_test`, com a tabela `chamados` compatível com o esquema da aplicação. O usuário `technobru_test` deve possuir acesso local e permissões SELECT, INSERT, UPDATE e DELETE somente sobre a tabela de testes.
+Para executar somente os testes do controller:
 
-**Atenção:** os testes excluem os registros da tabela de testes antes e após cada cenário. Nunca utilizar o banco da aplicação nem armazenar dados importantes no banco de testes.
+```powershell
+mvn "-Dtest=ChamadoControllerTest" test
+```
 
-A classe de integração verifica as variáveis de ambiente, o banco selecionado e a identidade da conexão antes de limpar a tabela.
+## 7. Executar a suíte completa
 
-Configurar as variáveis no PowerShell:
+Preparar o banco exclusivo technobru_helpdesk_test
+com a tabela chamados compatível com o esquema da aplicação.
+
+O usuário technobru_test deve possuir permissões
+SELECT, INSERT, UPDATE e DELETE somente na tabela de testes.
+
+**Atenção:** os testes excluem os registros do banco
+de testes antes e após cada cenário.
+
+A classe de integração verifica as variáveis de ambiente,
+o banco selecionado e a identidade da conexão
+antes de executar a limpeza.
+
+Configurar as variáveis de ambiente:
 
 ```powershell
 $env:DB_URL = "jdbc:mysql://localhost:3306/technobru_helpdesk_test"
@@ -67,12 +112,18 @@ $env:DB_USER = "technobru_test"
 $env:DB_PASSWORD = [System.Net.NetworkCredential]::new("", (Read-Host "Senha do MySQL de testes" -AsSecureString)).Password
 ```
 
-Compilar e executar a suíte completa (unitários e integração):
+Executar a suíte completa no mesmo terminal:
 
 ```powershell
-javac -encoding UTF-8 -cp "lib/*" -d test-bin -sourcepath src test/ChamadoTest.java test/ChamadoDAOFake.java test/GerenciadorChamadosTest.java test/GerenciadorChamadosIntegracaoTest.java
-java -cp "test-bin;lib/*" org.junit.platform.console.ConsoleLauncher execute --select-class test.ChamadoTest --select-class test.GerenciadorChamadosTest --select-class test.GerenciadorChamadosIntegracaoTest
+mvn clean verify "-Pintegracao"
 ```
+
+Resultados esperados:
+
+- Surefire: 48 testes.
+- Failsafe: 10 testes.
+- Total: 58 testes.
+- BUILD SUCCESS.
 
 Ao finalizar, remover as credenciais de teste da sessão:
 
@@ -80,11 +131,55 @@ Ao finalizar, remover as credenciais de teste da sessão:
 Remove-Item Env:DB_URL, Env:DB_USER, Env:DB_PASSWORD
 ```
 
-## 6. Limitações e evolução
+## 8. Relatórios de testes
 
-- A interface de terminal é validada manualmente.
-- Ainda não há medição de cobertura de código ou pipeline de integração contínua (CI).
-- Testes de API REST, autenticação e interface web serão implementados nas próximas versões.
-- Os limites de tamanho dos campos ainda não possuem testes automatizados específicos.
+Os relatórios são gerados automaticamente pelo Maven.
 
-A aprovação de todos os cenários executados não equivale a 100% de cobertura de código.
+| Diretório | Conteúdo |
+|---|---|
+| target/surefire-reports/ | Testes unitários e da API |
+| target/failsafe-reports/ | Testes de integração |
+
+O diretório target não deve ser versionado.
+
+## 9. Validação manual da API
+
+A API também foi validada manualmente utilizando
+PowerShell, navegador, Swagger e MySQL Workbench.
+
+| Cenário | Resultado esperado |
+|---|---|
+| Cadastro válido | HTTP 201 |
+| Listagem de chamados | HTTP 200 |
+| Consulta por ID existente | HTTP 200 |
+| Consulta de chamado inexistente | HTTP 404 |
+| Cadastro inválido | HTTP 400 |
+| Alteração válida de status | HTTP 204 |
+| Transição inválida de status | HTTP 409 |
+| Encerramento de chamado resolvido | HTTP 204 |
+
+Falhas internas de banco de dados são simuladas
+nos testes automatizados da API, com retorno HTTP 500.
+
+## 10. Validação manual do frontend
+
+- Inicialização da interface pelo Spring Boot.
+- Alternância entre temas claro e escuro.
+- Abertura do formulário de cadastro.
+- Cadastro de chamados.
+- Listagem de registros persistidos.
+- Atualização dos indicadores do dashboard.
+- Correção visual do formulário de cadastro.
+
+## 11. Limitações e evolução
+
+- Cobertura de código ainda não medida.
+- Integração contínua ainda não implementada.
+- Testes automatizados da interface web ainda não implementados.
+- Testes de autenticação e permissões serão adicionados
+  após a implementação dessas funcionalidades.
+- A cobertura específica dos limites de tamanho dos campos
+  deverá ser revisada.
+
+A aprovação de todos os cenários executados não equivale
+a 100% de cobertura de código.
