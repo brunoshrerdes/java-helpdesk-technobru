@@ -116,6 +116,29 @@ function exibirChamados(chamados) {
             linha.appendChild(coluna);
         });
 
+        // Coluna de ações
+
+        // Coluna de ações
+
+        const colunaAcoes = document.createElement("td");
+
+        const botaoDetalhes = document.createElement("button");
+
+        botaoDetalhes.type = "button";
+
+        botaoDetalhes.textContent = "Detalhes";
+
+        botaoDetalhes.classList.add("botao-detalhes");
+
+        botaoDetalhes.addEventListener("click", () => {
+
+            abrirDetalhesChamado(chamado.id);
+        });
+
+        colunaAcoes.appendChild(botaoDetalhes);
+
+        linha.appendChild(colunaAcoes);
+
         tabela.appendChild(linha);
     });
 }
@@ -238,3 +261,123 @@ formulario.addEventListener("submit", async evento => {
     }
 
 });
+
+// Consulta detalhada de chamados
+
+const modalDetalhes =
+    document.getElementById("modal-detalhes");
+
+const mensagemDetalhes =
+    document.getElementById("mensagem-detalhes");
+
+const conteudoDetalhes =
+    document.getElementById("conteudo-detalhes");
+
+const botaoFecharDetalhes =
+    document.getElementById("fechar-detalhes");
+
+let ultimaConsultaDetalhes = 0;
+
+
+// Fechar modal de detalhes
+
+botaoFecharDetalhes.addEventListener("click", () => {
+
+    modalDetalhes.close();
+});
+
+
+// Consultar chamado por ID
+
+async function abrirDetalhesChamado(id) {
+
+    const consultaAtual = ++ultimaConsultaDetalhes;
+
+    conteudoDetalhes.hidden = true;
+
+    mensagemDetalhes.textContent =
+        "Carregando detalhes do chamado...";
+
+    if (!modalDetalhes.open) {
+        modalDetalhes.showModal();
+    }
+
+    try {
+
+        const resposta = await fetch(`/chamados/${id}`);
+
+        if (!resposta.ok) {
+
+            const erro = await resposta.json()
+                .catch(() => ({}));
+
+            throw new Error(
+                erro.detail || "Erro ao consultar chamado."
+            );
+        }
+
+        const chamado = await resposta.json();
+
+        if (consultaAtual !== ultimaConsultaDetalhes ||
+            !modalDetalhes.open) {
+
+            return;
+        }
+
+        preencherDetalhesChamado(chamado);
+
+        mensagemDetalhes.textContent = "";
+
+        conteudoDetalhes.hidden = false;
+
+    } catch (erro) {
+
+        if (consultaAtual !== ultimaConsultaDetalhes ||
+            !modalDetalhes.open) {
+
+            return;
+        }
+
+        mensagemDetalhes.textContent =
+            erro instanceof TypeError
+                ? "Não foi possível comunicar com a API."
+                : erro.message;
+    }
+}
+
+
+// Preencher informações do modal
+
+function preencherDetalhesChamado(chamado) {
+
+    const prioridades = {
+        BAIXA: "Baixa",
+        MEDIA: "Média",
+        ALTA: "Alta"
+    };
+
+    const status = {
+        ABERTO: "Aberto",
+        EM_ATENDIMENTO: "Em atendimento",
+        RESOLVIDO: "Resolvido",
+        ENCERRADO: "Encerrado"
+    };
+
+    document.getElementById("detalhe-id").textContent =
+        chamado.id;
+
+    document.getElementById("detalhe-titulo").textContent =
+        chamado.titulo;
+
+    document.getElementById("detalhe-solicitante").textContent =
+        chamado.solicitante;
+
+    document.getElementById("detalhe-prioridade").textContent =
+        prioridades[chamado.prioridade] ?? chamado.prioridade;
+
+    document.getElementById("detalhe-status").textContent =
+        status[chamado.status] ?? chamado.status;
+
+    document.getElementById("detalhe-descricao").textContent =
+        chamado.descricao;
+}

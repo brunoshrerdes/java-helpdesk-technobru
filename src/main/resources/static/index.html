@@ -106,6 +106,7 @@
                             <th>Solicitante</th>
                             <th>Prioridade</th>
                             <th>Status</th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
 
@@ -115,6 +116,8 @@
             </div>
 
         </section>
+
+
 
     </main>
 
@@ -171,6 +174,60 @@
             </div>
 
         </form>
+
+    </dialog>
+
+    <!-- Modal de detalhes do chamado -->
+
+    <dialog id="modal-detalhes" aria-labelledby="titulo-modal-detalhes">
+
+        <div class="modal-header">
+            <h2 id="titulo-modal-detalhes">Detalhes do chamado</h2>
+        </div>
+
+        <p id="mensagem-detalhes" role="status"></p>
+
+        <dl id="conteudo-detalhes" class="detalhes-grid" hidden>
+
+            <div class="detalhe-item detalhe-completo">
+                <dt>Título</dt>
+                <dd id="detalhe-titulo"></dd>
+            </div>
+
+            <div class="detalhe-item">
+                <dt>ID</dt>
+                <dd id="detalhe-id"></dd>
+            </div>
+
+            <div class="detalhe-item">
+                <dt>Solicitante</dt>
+                <dd id="detalhe-solicitante"></dd>
+            </div>
+
+            <div class="detalhe-item">
+                <dt>Prioridade</dt>
+                <dd id="detalhe-prioridade"></dd>
+            </div>
+
+            <div class="detalhe-item">
+                <dt>Status</dt>
+                <dd id="detalhe-status"></dd>
+            </div>
+
+            <div class="detalhe-item detalhe-completo">
+                <dt>Descrição</dt>
+                <dd id="detalhe-descricao"></dd>
+            </div>
+
+        </dl>
+
+        <div class="modal-actions">
+
+            <button type="button" id="fechar-detalhes" class="button-secondary">
+                Fechar
+            </button>
+
+        </div>
 
     </dialog>
 

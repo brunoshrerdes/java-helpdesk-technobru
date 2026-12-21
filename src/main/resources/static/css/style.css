@@ -343,3 +343,75 @@ button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+/* Botão de detalhes */
+
+.botao-detalhes {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+/* Informações do chamado */
+
+.detalhes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.detalhes-grid[hidden] {
+    display: none;
+}
+
+.detalhe-item {
+    min-width: 0;
+}
+
+.detalhe-completo {
+    grid-column: 1 / -1;
+}
+
+.detalhe-item dt {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.detalhe-item dd {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#detalhe-titulo {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#detalhe-descricao {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    min-height: 90px;
+    white-space: pre-wrap;
+}
+
+#mensagem-detalhes {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#mensagem-detalhes:not(:empty) {
+    margin-bottom: 16px;
+}
+
+@media (max-width: 480px) {
+
+    .detalhes-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
