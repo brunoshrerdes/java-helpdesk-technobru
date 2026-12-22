@@ -20,15 +20,28 @@ botaoTema.addEventListener("click", () => {
     aplicarTema(temaAtual === "dark" ? "light" : "dark");
 });
 
+// Controle da listagem de chamados
+
+let chamadosCarregados = [];
+
+let chamadosProntos = false;
+
+let ultimaCargaChamados = 0;
 
 // Comunicação com a API REST
 
 async function carregarChamados() {
 
+    const consultaAtual = ++ultimaCargaChamados;
+
     const mensagem = document.getElementById("mensagem");
+
     const tabela = document.getElementById("lista-chamados");
 
+    chamadosProntos = false;
+
     mensagem.textContent = "Carregando chamados...";
+
     tabela.replaceChildren();
 
     try {
@@ -36,27 +49,45 @@ async function carregarChamados() {
         const resposta = await fetch("/chamados");
 
         if (!resposta.ok) {
+
             throw new Error("Erro ao consultar a API.");
         }
 
         const chamados = await resposta.json();
 
-        atualizarDashboard(chamados);
-        exibirChamados(chamados);
+        if (consultaAtual !== ultimaCargaChamados) {
+            return;
+        }
 
-        mensagem.textContent = chamados.length === 0
-            ? "Nenhum chamado cadastrado."
-            : "";
+        chamadosCarregados = chamados;
+
+        chamadosProntos = true;
+
+        atualizarDashboard(chamadosCarregados);
+
+        aplicarFiltros();
 
     } catch (erro) {
+
+        if (consultaAtual !== ultimaCargaChamados) {
+            return;
+        }
+
+        chamadosCarregados = [];
+
+        chamadosProntos = false;
 
         mensagem.textContent =
             "Não foi possível carregar os chamados.";
 
         for (const id of [
-            "total", "abertos", "atendimento",
-            "resolvidos", "encerrados"
+            "total",
+            "abertos",
+            "atendimento",
+            "resolvidos",
+            "encerrados"
         ]) {
+
             document.getElementById(id).textContent = "-";
         }
 
@@ -569,3 +600,101 @@ modalDetalhes.addEventListener("cancel", evento => {
         evento.preventDefault();
     }
 });
+
+// Normalização dos textos para pesquisa
+
+function normalizarTexto(valor) {
+
+    return String(valor ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+}
+
+// Filtrar chamados
+
+function aplicarFiltros() {
+
+    if (!chamadosProntos) {
+        return;
+    }
+
+    const pesquisa = normalizarTexto(
+        document.getElementById("pesquisa-chamados").value
+    );
+
+    const status =
+        document.getElementById("filtro-status").value;
+
+    const prioridade =
+        document.getElementById("filtro-prioridade").value;
+
+    const chamadosFiltrados = chamadosCarregados.filter(chamado => {
+
+        const correspondePesquisa = [
+            chamado.id,
+            chamado.titulo,
+            chamado.solicitante
+        ].some(valor =>
+            normalizarTexto(valor).includes(pesquisa)
+        );
+
+        const correspondeStatus =
+            status === "" || chamado.status === status;
+
+        const correspondePrioridade =
+            prioridade === "" || chamado.prioridade === prioridade;
+
+        return correspondePesquisa &&
+               correspondeStatus &&
+               correspondePrioridade;
+    });
+
+    exibirChamados(chamadosFiltrados);
+
+    const mensagem = document.getElementById("mensagem");
+
+    if (chamadosCarregados.length === 0) {
+
+        mensagem.textContent =
+            "Nenhum chamado cadastrado.";
+
+    } else if (chamadosFiltrados.length === 0) {
+
+        mensagem.textContent =
+            "Nenhum chamado encontrado com os filtros selecionados.";
+
+    } else {
+
+        mensagem.textContent =
+            `${chamadosFiltrados.length} de ` +
+            `${chamadosCarregados.length} chamados exibidos.`;
+    }
+}
+
+// Eventos da pesquisa e dos filtros
+
+document.getElementById("pesquisa-chamados")
+    .addEventListener("input", aplicarFiltros);
+
+document.getElementById("filtro-status")
+    .addEventListener("change", aplicarFiltros);
+
+document.getElementById("filtro-prioridade")
+    .addEventListener("change", aplicarFiltros);
+
+
+// Limpar filtros
+
+document.getElementById("limpar-filtros")
+    .addEventListener("click", () => {
+
+        document.getElementById("pesquisa-chamados").value = "";
+
+        document.getElementById("filtro-status").value = "";
+
+        document.getElementById("filtro-prioridade").value = "";
+
+        aplicarFiltros();
+    });

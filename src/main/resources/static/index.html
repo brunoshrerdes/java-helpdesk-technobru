@@ -94,6 +94,57 @@
 
             </div>
 
+            <!-- Pesquisa e filtros -->
+
+            <div class="filtros-chamados">
+
+                <div class="filtro-campo">
+
+                    <label for="pesquisa-chamados">Pesquisar</label>
+
+                    <input type="search" id="pesquisa-chamados" placeholder="ID, título ou solicitante">
+
+                </div>
+
+                <div class="filtro-campo">
+
+                    <label for="filtro-status">Status</label>
+
+                    <select id="filtro-status">
+
+                        <option value="">Todos</option>
+                        <option value="ABERTO">Aberto</option>
+                        <option value="EM_ATENDIMENTO">Em atendimento</option>
+                        <option value="RESOLVIDO">Resolvido</option>
+                        <option value="ENCERRADO">Encerrado</option>
+
+                    </select>
+
+                </div>
+
+                <div class="filtro-campo">
+
+                    <label for="filtro-prioridade">Prioridade</label>
+
+                    <select id="filtro-prioridade">
+
+                        <option value="">Todas</option>
+                        <option value="ALTA">Alta</option>
+                        <option value="MEDIA">Média</option>
+                        <option value="BAIXA">Baixa</option>
+
+                    </select>
+
+                </div>
+
+                <button type="button" id="limpar-filtros" class="button-secondary">
+
+                    Limpar filtros
+
+                </button>
+
+            </div>
+
             <p id="mensagem" role="status"></p>
 
             <div class="table-container">
