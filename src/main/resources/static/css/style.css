@@ -466,3 +466,49 @@ button:disabled {
     }
 
 }
+
+/* Paginação dos chamados */
+
+.paginacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.paginacao-tamanho,
+.paginacao-controles {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.paginacao-tamanho label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+#tamanho-pagina {
+    width: auto;
+}
+
+#informacao-pagina {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+
+    .paginacao {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .paginacao-controles {
+        justify-content: space-between;
+    }
+
+}

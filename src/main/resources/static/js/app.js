@@ -22,63 +22,92 @@ botaoTema.addEventListener("click", () => {
 
 // Controle da listagem de chamados
 
-let chamadosCarregados = [];
+let paginaAtual = 0;
 
-let chamadosProntos = false;
+let totalPaginas = 0;
 
 let ultimaCargaChamados = 0;
+
+let ultimaCargaResumo = 0;
+
+let temporizadorPesquisa;
+
+const botaoPaginaAnterior =
+    document.getElementById("pagina-anterior");
+
+const botaoPaginaProxima =
+    document.getElementById("pagina-proxima");
+
+const informacaoPagina =
+    document.getElementById("informacao-pagina");
+
+const tamanhoPagina =
+    document.getElementById("tamanho-pagina");
 
 // Comunicação com a API REST
 
 async function carregarChamados() {
 
-    const consultaAtual = ++ultimaCargaChamados;
+    await Promise.all([
 
-    const mensagem = document.getElementById("mensagem");
+        carregarPaginaChamados(),
 
-    const tabela = document.getElementById("lista-chamados");
+        carregarResumo()
 
-    chamadosProntos = false;
+    ]);
+}
 
-    mensagem.textContent = "Carregando chamados...";
 
-    tabela.replaceChildren();
+// Atualização dos indicadores
+
+function atualizarDashboard(resumo) {
+
+    document.getElementById("total").textContent =
+        resumo.total;
+
+    document.getElementById("abertos").textContent =
+        resumo.abertos;
+
+    document.getElementById("atendimento").textContent =
+        resumo.atendimento;
+
+    document.getElementById("resolvidos").textContent =
+        resumo.resolvidos;
+
+    document.getElementById("encerrados").textContent =
+        resumo.encerrados;
+}
+
+// Consultar indicadores do dashboard
+
+async function carregarResumo() {
+
+    const consultaAtual = ++ultimaCargaResumo;
 
     try {
 
-        const resposta = await fetch("/chamados");
+        const resposta = await fetch("/chamados/resumo");
 
         if (!resposta.ok) {
 
-            throw new Error("Erro ao consultar a API.");
+            throw new Error(
+                "Não foi possível consultar os indicadores."
+            );
         }
 
-        const chamados = await resposta.json();
+        const resumo = await resposta.json();
 
-        if (consultaAtual !== ultimaCargaChamados) {
+        if (consultaAtual !== ultimaCargaResumo) {
             return;
         }
 
-        chamadosCarregados = chamados;
-
-        chamadosProntos = true;
-
-        atualizarDashboard(chamadosCarregados);
-
-        aplicarFiltros();
+        atualizarDashboard(resumo);
 
     } catch (erro) {
 
-        if (consultaAtual !== ultimaCargaChamados) {
+        if (consultaAtual !== ultimaCargaResumo) {
             return;
         }
-
-        chamadosCarregados = [];
-
-        chamadosProntos = false;
-
-        mensagem.textContent =
-            "Não foi possível carregar os chamados.";
 
         for (const id of [
             "total",
@@ -93,28 +122,6 @@ async function carregarChamados() {
 
         console.error(erro);
     }
-}
-
-
-// Atualização dos indicadores
-
-function atualizarDashboard(chamados) {
-
-    document.getElementById("total").textContent =
-        chamados.length;
-
-    document.getElementById("abertos").textContent =
-        chamados.filter(c => c.status === "ABERTO").length;
-
-    document.getElementById("atendimento").textContent =
-        chamados.filter(c =>
-            c.status === "EM_ATENDIMENTO").length;
-
-    document.getElementById("resolvidos").textContent =
-        chamados.filter(c => c.status === "RESOLVIDO").length;
-
-    document.getElementById("encerrados").textContent =
-        chamados.filter(c => c.status === "ENCERRADO").length;
 }
 
 
@@ -176,8 +183,6 @@ function exibirChamados(chamados) {
 
 document.getElementById("atualizar")
     .addEventListener("click", carregarChamados);
-
-carregarChamados();
 
 // Cadastro de chamados
 
@@ -276,6 +281,8 @@ formulario.addEventListener("submit", async evento => {
         formulario.reset();
 
         modal.close();
+
+        paginaAtual = 0;
 
         await carregarChamados();
 
@@ -601,88 +608,45 @@ modalDetalhes.addEventListener("cancel", evento => {
     }
 });
 
-// Normalização dos textos para pesquisa
-
-function normalizarTexto(valor) {
-
-    return String(valor ?? "")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .trim();
-}
-
-// Filtrar chamados
-
-function aplicarFiltros() {
-
-    if (!chamadosProntos) {
-        return;
-    }
-
-    const pesquisa = normalizarTexto(
-        document.getElementById("pesquisa-chamados").value
-    );
-
-    const status =
-        document.getElementById("filtro-status").value;
-
-    const prioridade =
-        document.getElementById("filtro-prioridade").value;
-
-    const chamadosFiltrados = chamadosCarregados.filter(chamado => {
-
-        const correspondePesquisa = [
-            chamado.id,
-            chamado.titulo,
-            chamado.solicitante
-        ].some(valor =>
-            normalizarTexto(valor).includes(pesquisa)
-        );
-
-        const correspondeStatus =
-            status === "" || chamado.status === status;
-
-        const correspondePrioridade =
-            prioridade === "" || chamado.prioridade === prioridade;
-
-        return correspondePesquisa &&
-               correspondeStatus &&
-               correspondePrioridade;
-    });
-
-    exibirChamados(chamadosFiltrados);
-
-    const mensagem = document.getElementById("mensagem");
-
-    if (chamadosCarregados.length === 0) {
-
-        mensagem.textContent =
-            "Nenhum chamado cadastrado.";
-
-    } else if (chamadosFiltrados.length === 0) {
-
-        mensagem.textContent =
-            "Nenhum chamado encontrado com os filtros selecionados.";
-
-    } else {
-
-        mensagem.textContent =
-            `${chamadosFiltrados.length} de ` +
-            `${chamadosCarregados.length} chamados exibidos.`;
-    }
-}
-
 // Eventos da pesquisa e dos filtros
 
 document.getElementById("pesquisa-chamados")
-    .addEventListener("input", aplicarFiltros);
+    .addEventListener("input", () => {
+
+        clearTimeout(temporizadorPesquisa);
+
+        paginaAtual = 0;
+        ultimaCargaChamados++;
+
+        botaoPaginaAnterior.disabled = true;
+        botaoPaginaProxima.disabled = true;
+
+        document.getElementById("lista-chamados")
+            .replaceChildren();
+
+        document.getElementById("mensagem").textContent =
+            "Pesquisando chamados...";
+
+        informacaoPagina.textContent = "Pesquisando...";
+
+        temporizadorPesquisa = setTimeout(() => {
+            carregarPaginaChamados();
+        }, 300);
+    });
 
 document.getElementById("filtro-status")
-    .addEventListener("change", aplicarFiltros);
+    .addEventListener("change", () => {
+
+        paginaAtual = 0;
+        carregarPaginaChamados();
+    });
 
 document.getElementById("filtro-prioridade")
-    .addEventListener("change", aplicarFiltros);
+    .addEventListener("change", () => {
+
+        paginaAtual = 0;
+        carregarPaginaChamados();
+    });
 
 
 // Limpar filtros
@@ -696,5 +660,180 @@ document.getElementById("limpar-filtros")
 
         document.getElementById("filtro-prioridade").value = "";
 
-        aplicarFiltros();
+        paginaAtual = 0;
+        carregarPaginaChamados();
     });
+
+// Consulta paginada de chamados
+
+async function carregarPaginaChamados() {
+
+    clearTimeout(temporizadorPesquisa);
+
+    const consultaAtual = ++ultimaCargaChamados;
+
+    const mensagem =
+        document.getElementById("mensagem");
+
+    const tabela =
+        document.getElementById("lista-chamados");
+
+    const pesquisa =
+        document.getElementById("pesquisa-chamados")
+            .value.trim();
+
+    const status =
+        document.getElementById("filtro-status").value;
+
+    const prioridade =
+        document.getElementById("filtro-prioridade").value;
+
+    const parametros = new URLSearchParams({
+
+        pagina: paginaAtual,
+
+        tamanho: tamanhoPagina.value
+
+    });
+
+    if (pesquisa) {
+        parametros.set("pesquisa", pesquisa);
+    }
+
+    if (status) {
+        parametros.set("status", status);
+    }
+
+    if (prioridade) {
+        parametros.set("prioridade", prioridade);
+    }
+
+    mensagem.textContent = "Carregando chamados...";
+
+    tabela.replaceChildren();
+
+    botaoPaginaAnterior.disabled = true;
+
+    botaoPaginaProxima.disabled = true;
+
+    informacaoPagina.textContent = "Carregando...";
+
+    try {
+
+        const resposta = await fetch(
+            `/chamados/paginados?${parametros}`
+        );
+
+        if (!resposta.ok) {
+
+            throw new Error(
+                "Não foi possível carregar os chamados."
+            );
+        }
+
+        const resultado = await resposta.json();
+
+        if (consultaAtual !== ultimaCargaChamados) {
+            return;
+        }
+
+        totalPaginas = resultado.totalPaginas;
+
+        // Corrigir a página caso ela deixe de existir
+
+        if (totalPaginas > 0 &&
+            resultado.pagina >= totalPaginas) {
+
+            paginaAtual = totalPaginas - 1;
+
+            return carregarPaginaChamados();
+        }
+
+        paginaAtual = totalPaginas === 0
+            ? 0
+            : resultado.pagina;
+
+        exibirChamados(resultado.itens);
+
+        atualizarPaginacao();
+
+        if (resultado.totalElementos === 0) {
+
+            mensagem.textContent =
+                "Nenhum chamado encontrado.";
+
+        } else {
+
+            const inicio =
+                resultado.pagina * resultado.tamanho + 1;
+
+            const fim =
+                inicio + resultado.itens.length - 1;
+
+            mensagem.textContent =
+                `Exibindo ${inicio} a ${fim} de ` +
+                `${resultado.totalElementos} chamados.`;
+        }
+
+    } catch (erro) {
+
+        if (consultaAtual !== ultimaCargaChamados) {
+            return;
+        }
+
+        mensagem.textContent =
+            "Não foi possível carregar os chamados.";
+
+        informacaoPagina.textContent =
+            "Consulta indisponível";
+
+        console.error(erro);
+    }
+}
+
+function atualizarPaginacao() {
+
+    informacaoPagina.textContent = totalPaginas === 0
+        ? "Página 0 de 0"
+        : `Página ${paginaAtual + 1} de ${totalPaginas}`;
+
+    botaoPaginaAnterior.disabled =
+        paginaAtual === 0;
+
+    botaoPaginaProxima.disabled =
+        totalPaginas === 0 ||
+        paginaAtual >= totalPaginas - 1;
+}
+
+// Eventos de paginação
+
+botaoPaginaAnterior.addEventListener("click", () => {
+
+    if (paginaAtual > 0) {
+
+        paginaAtual--;
+
+        carregarPaginaChamados();
+    }
+});
+
+botaoPaginaProxima.addEventListener("click", () => {
+
+    if (paginaAtual < totalPaginas - 1) {
+
+        paginaAtual++;
+
+        carregarPaginaChamados();
+    }
+});
+
+tamanhoPagina.addEventListener("change", () => {
+
+    paginaAtual = 0;
+
+    carregarPaginaChamados();
+});
+
+// Carregamento inicial
+
+carregarChamados();
