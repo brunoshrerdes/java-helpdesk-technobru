@@ -278,6 +278,32 @@ const botaoFecharDetalhes =
 
 let ultimaConsultaDetalhes = 0;
 
+const botaoAcaoStatus =
+    document.getElementById("acao-status");
+
+let chamadoSelecionado = null;
+
+let alterandoStatus = false;
+
+const transicoesStatus = {
+
+    ABERTO: {
+        texto: "Iniciar atendimento",
+        novoStatus: "EM_ATENDIMENTO"
+    },
+
+    EM_ATENDIMENTO: {
+        texto: "Resolver chamado",
+        novoStatus: "RESOLVIDO"
+    },
+
+    RESOLVIDO: {
+        texto: "Encerrar chamado",
+        encerrar: true
+    }
+
+};
+
 
 // Fechar modal de detalhes
 
@@ -292,6 +318,10 @@ botaoFecharDetalhes.addEventListener("click", () => {
 async function abrirDetalhesChamado(id) {
 
     const consultaAtual = ++ultimaConsultaDetalhes;
+
+    chamadoSelecionado = null;
+
+    botaoAcaoStatus.hidden = true;
 
     conteudoDetalhes.hidden = true;
 
@@ -325,6 +355,8 @@ async function abrirDetalhesChamado(id) {
         }
 
         preencherDetalhesChamado(chamado);
+
+        configurarAcaoStatus(chamado);
 
         mensagemDetalhes.textContent = "";
 
@@ -381,3 +413,159 @@ function preencherDetalhesChamado(chamado) {
     document.getElementById("detalhe-descricao").textContent =
         chamado.descricao;
 }
+
+// Configuração da ação de status
+
+function configurarAcaoStatus(chamado) {
+
+    chamadoSelecionado = chamado;
+
+    const acao = transicoesStatus[chamado.status];
+
+    botaoAcaoStatus.hidden = !acao;
+
+    botaoAcaoStatus.disabled =
+        alterandoStatus || !acao;
+
+    botaoAcaoStatus.textContent =
+        acao ? acao.texto : "";
+}
+
+// Alteração de status do chamado
+
+async function alterarStatusChamado() {
+
+    if (!chamadoSelecionado || alterandoStatus) {
+        return;
+    }
+
+    const id = chamadoSelecionado.id;
+
+    const acao =
+        transicoesStatus[chamadoSelecionado.status];
+
+    if (!acao) {
+        return;
+    }
+
+    // Confirmar encerramento
+
+    if (acao.encerrar) {
+
+        const confirmado = window.confirm(
+            "Deseja encerrar este chamado? " +
+            "Após o encerramento, ele não poderá ser reaberto."
+        );
+
+        if (!confirmado) {
+            return;
+        }
+    }
+
+    alterandoStatus = true;
+
+    botaoAcaoStatus.disabled = true;
+
+    botaoFecharDetalhes.disabled = true;
+
+    botaoAcaoStatus.textContent = "Atualizando...";
+
+    mensagemDetalhes.textContent = "";
+
+    try {
+
+        let resposta;
+
+        if (acao.encerrar) {
+
+            resposta = await fetch(
+                `/chamados/${id}/encerrar`,
+                {
+                    method: "PATCH"
+                }
+            );
+
+        } else {
+
+            resposta = await fetch(
+                `/chamados/${id}/status`,
+                {
+                    method: "PATCH",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        status: acao.novoStatus
+                    })
+                }
+            );
+        }
+
+        if (!resposta.ok) {
+
+            const erro = await resposta.json()
+                .catch(() => ({}));
+
+            throw new Error(
+                erro.detail ||
+                "Não foi possível alterar o status."
+            );
+        }
+
+        // Atualizar informações do sistema
+
+        await abrirDetalhesChamado(id);
+
+        await carregarChamados();
+
+        if (chamadoSelecionado) {
+
+            mensagemDetalhes.textContent =
+                "Status atualizado com sucesso.";
+        }
+
+    } catch (erro) {
+
+        const mensagem = erro instanceof TypeError
+            ? "Não foi possível comunicar com a API."
+            : erro.message;
+
+        mensagemDetalhes.textContent =
+            mensagem +
+            " Feche e reabra o chamado para consultar o status atual.";
+
+        chamadoSelecionado = null;
+
+        botaoAcaoStatus.hidden = true;
+
+    } finally {
+
+        alterandoStatus = false;
+
+        botaoFecharDetalhes.disabled = false;
+
+        if (chamadoSelecionado) {
+
+            configurarAcaoStatus(chamadoSelecionado);
+        }
+    }
+}
+
+// Evento do botão de alteração de status
+
+botaoAcaoStatus.addEventListener(
+    "click",
+    alterarStatusChamado
+);
+
+
+// Impedir fechamento durante a atualização
+
+modalDetalhes.addEventListener("cancel", evento => {
+
+    if (alterandoStatus) {
+        evento.preventDefault();
+    }
+});
