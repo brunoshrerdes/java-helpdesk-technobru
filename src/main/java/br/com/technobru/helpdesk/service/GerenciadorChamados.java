@@ -9,6 +9,8 @@ import java.sql.SQLException;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import br.com.technobru.helpdesk.exception.DadosChamadoInvalidosException;
+import br.com.technobru.helpdesk.model.Pagina;
+import br.com.technobru.helpdesk.model.ResumoChamados;
 
 @Service
 public class GerenciadorChamados {
@@ -69,5 +71,41 @@ public class GerenciadorChamados {
 
     public void encerrarChamado(int id) throws SQLException {
         alterarStatusChamado(id, Status.ENCERRADO);
+    }
+
+    public Pagina<Chamado> listarChamadosPaginados(
+            int pagina,
+            int tamanho,
+            String pesquisa,
+            Status status,
+            Prioridade prioridade)
+            throws SQLException {
+
+        if (pagina < 0) {
+
+            throw new DadosChamadoInvalidosException(
+                    "O número da página não pode ser negativo.");
+        }
+
+        if (tamanho < 1 || tamanho > 50) {
+
+            throw new DadosChamadoInvalidosException(
+                    "O tamanho da página deve estar entre 1 e 50.");
+        }
+
+        String pesquisaNormalizada = pesquisa == null ? "" : pesquisa.strip();
+
+        return dao.listarChamadosPaginados(
+                pagina,
+                tamanho,
+                pesquisaNormalizada,
+                status,
+                prioridade);
+    }
+
+    public ResumoChamados obterResumo()
+            throws SQLException {
+
+        return dao.obterResumo();
     }
 }

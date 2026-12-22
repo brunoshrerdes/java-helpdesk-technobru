@@ -16,6 +16,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PathVariable;
 import br.com.technobru.helpdesk.dto.AlterarStatusDTO;
 import org.springframework.web.bind.annotation.PatchMapping;
+import br.com.technobru.helpdesk.model.Pagina;
+import br.com.technobru.helpdesk.model.ResumoChamados;
+import br.com.technobru.helpdesk.model.Prioridade;
+import br.com.technobru.helpdesk.model.Status;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/chamados")
@@ -76,5 +81,46 @@ public class ChamadoController {
             throws SQLException {
 
         gerencia.encerrarChamado(id);
+    }
+
+    @GetMapping("/paginados")
+    public Pagina<ChamadoResponseDTO> listarChamadosPaginados(
+
+            @RequestParam(name = "pagina", defaultValue = "0") int pagina,
+
+            @RequestParam(name = "tamanho", defaultValue = "10") int tamanho,
+
+            @RequestParam(name = "pesquisa", required = false) String pesquisa,
+
+            @RequestParam(name = "status", required = false) Status status,
+
+            @RequestParam(name = "prioridade", required = false) Prioridade prioridade)
+
+            throws SQLException {
+
+        Pagina<Chamado> resultado = gerencia.listarChamadosPaginados(
+                pagina,
+                tamanho,
+                pesquisa,
+                status,
+                prioridade);
+
+        List<ChamadoResponseDTO> itens = resultado.itens()
+                .stream()
+                .map(ChamadoResponseDTO::from)
+                .toList();
+
+        return new Pagina<>(
+                itens,
+                resultado.pagina(),
+                resultado.tamanho(),
+                resultado.totalElementos());
+    }
+
+    @GetMapping("/resumo")
+    public ResumoChamados obterResumo()
+            throws SQLException {
+
+        return gerencia.obterResumo();
     }
 }
